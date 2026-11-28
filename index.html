@@ -44,18 +44,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
-    <link rel="stylesheet" href="styles.css?v=20261121y">
+    <link rel="stylesheet" href="styles.css?v=20261128q">
 </head>
 <body>
     <div id="accountBar" class="account-bar"></div>
-
-    <div class="brand-title">
-        <a href="index.html" aria-label="Retour à l'accueil Audience">
-            <img class="brand-title-logo" src="img/logo/logo.png" alt="Logo Audience">
-        </a>
-        <h1>Audience</h1>
-    </div>
-    <p class="site-tagline">Créez vos questions et affichez les réponses en direct</p>
 
     <div class="tabs-nav hidden"></div>
 
@@ -68,11 +60,8 @@
                     <p id="homeStats" class="home-stats" aria-live="polite"></p>
                 </div>
                 <div class="home-actions">
-                    <button type="button" id="importQuizMdBtn" class="secondary-btn home-btn">
-                        <i class="fa-solid fa-file-import" aria-hidden="true"></i>Importer
-                    </button>
-                    <button type="button" id="startNewQuizBtn" class="home-btn home-btn-primary" title="Créer un nouveau questionnaire" aria-label="Créer un nouveau questionnaire">
-                        <i class="fa-solid fa-plus" aria-hidden="true"></i>Nouveau
+                    <button type="button" id="homeNewBtn" class="home-btn home-btn-primary" aria-haspopup="menu" aria-expanded="false">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>Nouveau<i class="fa-solid fa-chevron-down home-btn-caret" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -318,10 +307,10 @@
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/contrib/auto-render.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mathlive@0.109.0"></script>
     <script src="client-common.js?v=20261121s"></script>
-    <script src="site-nav.js?v=20261121v"></script>
-    <script src="audience.js?v=20261121s"></script>
-    <script src="site-footer.js?v=20261121b"></script>
-    <script src="theme.js?v=20261122a"></script>
+    <script src="site-nav.js?v=20261128c"></script>
+    <script src="audience.js?v=20261128d"></script>
+    <script src="site-footer.js?v=20261128b"></script>
+    <script src="theme.js?v=20261128b"></script>
 
     <div id="sessionCorner" class="session-corner hidden">
         <p class="session-corner-title"><i class="fa-solid fa-link" aria-hidden="true"></i>Session</p>

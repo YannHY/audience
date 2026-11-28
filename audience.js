@@ -147,11 +147,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const homePanel = document.getElementById('homePanel');
     const editorPanel = document.getElementById('editorPanel');
     const backHomeBtn = document.getElementById('backHomeBtn');
-    const startNewQuizBtn = document.getElementById('startNewQuizBtn');
+    const homeNewBtn = document.getElementById('homeNewBtn');
+    const homeActionsSlot = document.querySelector('#homePanel .home-actions');
+    const homeFiltersRow = document.querySelector('#homePanel .home-filters');
     const tabsNav = document.querySelector('.tabs-nav');
     const savedQuizzesPanel = document.getElementById('savedQuizzesPanel');
     const savedQuizCards = document.getElementById('savedQuizCards');
-    const importQuizMdBtn = document.getElementById('importQuizMdBtn');
     const importQuizMdInput = document.getElementById('importQuizMdInput');
     const importMarkdownModal = document.getElementById('importMarkdownModal');
     const importMarkdownTextarea = document.getElementById('importMarkdownTextarea');
@@ -2462,13 +2463,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function updateAccountBar() {
-        const bar = document.getElementById('accountBar');
-        const name = document.getElementById('accountName');
-        if (!bar || !name || !state.user) {
+        if (!state.user) {
             return;
         }
-        name.textContent = state.user.username || state.user.email || '';
-        bar.classList.remove('hidden');
+        window.dispatchEvent(new CustomEvent('audience:user', {
+            detail: { user: state.user }
+        }));
     }
 
     function updateHomePanelDensity() {
@@ -2478,6 +2478,21 @@ document.addEventListener('DOMContentLoaded', function() {
         const hasSaved = !!savedQuizzesPanel && !savedQuizzesPanel.classList.contains('hidden');
         const hasTrash = !!trashQuizzesPanel && !trashQuizzesPanel.classList.contains('hidden');
         homePanel.classList.toggle('home-panel-empty', !hasSaved && !hasTrash);
+        placeHomeNewButton();
+    }
+
+    // « Nouveau » vit dans la barre de filtres dès qu'il y a des questionnaires, avec les autres contrôles.
+    // Sans questionnaire, la barre est masquée : le bouton reste alors dans l'en-tête.
+    function placeHomeNewButton() {
+        if (!homeNewBtn || !homeActionsSlot || !homeFiltersRow) {
+            return;
+        }
+        const filtersVisible = !!savedQuizzesPanel && !savedQuizzesPanel.classList.contains('hidden');
+        const slot = filtersVisible ? homeFiltersRow : homeActionsSlot;
+        if (homeNewBtn.parentElement !== slot) {
+            slot.appendChild(homeNewBtn);
+        }
+        homeActionsSlot.hidden = slot !== homeActionsSlot;
     }
 
     async function setQuizFavorite(code, favorite) {
@@ -2786,7 +2801,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const chips = visible.map(tag => {
             const key = tagKey(tag);
             const isActive = key === activeTag;
-            return `<button type="button" class="saved-quiz-tag${isActive ? ' is-active' : ''}" data-action="filter-tag" data-tag="${escapeHtml(key)}" aria-pressed="${isActive ? 'true' : 'false'}" title="${isActive ? 'Retirer ce filtre' : `Voir les questionnaires « ${escapeHtml(tag)} »`}">${escapeHtml(tag)}</button>`;
+            return `<button type="button" class="saved-quiz-tag${isActive ? ' is-active' : ''}" data-action="filter-tag" data-tag="${escapeHtml(key)}" aria-pressed="${isActive ? 'true' : 'false'}" title="${isActive ? 'Retirer ce filtre' : `Voir les questionnaires «\u00a0${escapeHtml(tag)}\u00a0»`}">${escapeHtml(tag)}</button>`;
         }).join('');
         const more = tags.length > visible.length
             ? `<span class="saved-quiz-tag-more" title="${escapeHtml(tags.slice(3).join(', '))}">+${tags.length - visible.length}</span>`
@@ -2826,7 +2841,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function buildFilteredResults(sourceItems, scopeLabel) {
         const results = sortHomeItems(sourceItems.filter(itemMatchesHomeFilters));
-        const summary = `${pluralFr(results.length, 'résultat')}${scopeLabel ? ` dans « ${escapeHtml(scopeLabel)} »` : ''}`;
+        const summary = `${pluralFr(results.length, 'résultat')}${scopeLabel ? ` dans «\u00a0${escapeHtml(scopeLabel)}\u00a0»` : ''}`;
         return `
             <div class="saved-quiz-results">
                 <div class="saved-quiz-results-bar">
@@ -3083,6 +3098,83 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // Aligne le menu sur le bord droit de son bouton, dessous (ou dessus s'il manque de place).
+    function positionQuizMenu(menu, anchor) {
+        const rect = anchor.getBoundingClientRect();
+        const menuRect = menu.getBoundingClientRect();
+        let left = rect.right - menuRect.width;
+        left = Math.max(8, Math.min(left, window.innerWidth - menuRect.width - 8));
+        let top = rect.bottom + 6;
+        if (top + menuRect.height > window.innerHeight - 8 && rect.top - menuRect.height - 6 > 8) {
+            top = rect.top - menuRect.height - 6;
+        }
+        menu.style.left = `${Math.round(left + window.scrollX)}px`;
+        menu.style.top = `${Math.round(top + window.scrollY)}px`;
+    }
+
+    // Menu du bouton « Nouveau » : questionnaire vierge, import, dossier.
+    function openNewMenu(anchor) {
+        closeQuizMenu();
+        const canCreateFolder = homeState.foldersSupported && (homeState.items.length > 0 || homeState.folders.length > 0);
+        const menu = document.createElement('div');
+        menu.className = 'quiz-menu';
+        menu.setAttribute('role', 'menu');
+        menu.innerHTML = `
+            <button type="button" role="menuitem" class="quiz-menu-item" data-new="blank">
+                <i class="fa-solid fa-file-circle-plus quiz-menu-icon" aria-hidden="true"></i><span>Questionnaire vierge</span>
+            </button>
+            <button type="button" role="menuitem" class="quiz-menu-item" data-new="import">
+                <i class="fa-solid fa-file-import quiz-menu-icon" aria-hidden="true"></i><span>Importer un questionnaire…</span>
+            </button>
+            ${canCreateFolder ? `
+            <div class="quiz-menu-sep" role="separator"></div>
+            <button type="button" role="menuitem" class="quiz-menu-item" data-new="folder">
+                <i class="fa-solid fa-folder-plus quiz-menu-icon" aria-hidden="true"></i><span>Nouveau dossier</span>
+            </button>` : ''}
+        `;
+        document.body.appendChild(menu);
+        quizMenuEl = menu;
+        quizMenuAnchor = anchor;
+        anchor.setAttribute('aria-expanded', 'true');
+        positionQuizMenu(menu, anchor);
+        menu.querySelector('.quiz-menu-item')?.focus();
+
+        menu.addEventListener('click', event => {
+            const target = event.target.closest('[data-new]');
+            if (!target) {
+                return;
+            }
+            const kind = target.dataset.new;
+            closeQuizMenu();
+            if (kind === 'blank') {
+                startNewQuiz();
+            } else if (kind === 'import') {
+                openImportMarkdownModal();
+            } else if (kind === 'folder') {
+                runHomeAction(() => createFolderWith([]), 'Création du dossier impossible.');
+            }
+        });
+
+        menu.addEventListener('keydown', event => {
+            const items = Array.from(menu.querySelectorAll('.quiz-menu-item'));
+            const index = items.indexOf(document.activeElement);
+            let next = -1;
+            if (event.key === 'ArrowDown') {
+                next = index < 0 ? 0 : (index + 1) % items.length;
+            } else if (event.key === 'ArrowUp') {
+                next = index < 0 ? items.length - 1 : (index - 1 + items.length) % items.length;
+            } else if (event.key === 'Home') {
+                next = 0;
+            } else if (event.key === 'End') {
+                next = items.length - 1;
+            }
+            if (next >= 0) {
+                event.preventDefault();
+                items[next].focus();
+            }
+        });
+    }
+
     function openQuizMenu(anchor, code) {
         const item = getHomeItem(code);
         if (!item) {
@@ -3139,16 +3231,7 @@ document.addEventListener('DOMContentLoaded', function() {
         quizMenuAnchor = anchor;
         anchor.setAttribute('aria-expanded', 'true');
 
-        const rect = anchor.getBoundingClientRect();
-        const menuRect = menu.getBoundingClientRect();
-        let left = rect.right - menuRect.width;
-        left = Math.max(8, Math.min(left, window.innerWidth - menuRect.width - 8));
-        let top = rect.bottom + 6;
-        if (top + menuRect.height > window.innerHeight - 8 && rect.top - menuRect.height - 6 > 8) {
-            top = rect.top - menuRect.height - 6;
-        }
-        menu.style.left = `${Math.round(left + window.scrollX)}px`;
-        menu.style.top = `${Math.round(top + window.scrollY)}px`;
+        positionQuizMenu(menu, anchor);
         menu.querySelector('.quiz-menu-item')?.focus();
 
         menu.addEventListener('click', event => {
@@ -3251,7 +3334,7 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
         const path = typeof event.composedPath === 'function' ? event.composedPath() : [event.target];
-        if (path.includes(quizMenuEl) || event.target.closest?.('[data-action="card-menu"]') === quizMenuAnchor) {
+        if (path.includes(quizMenuEl) || (quizMenuAnchor && path.includes(quizMenuAnchor))) {
             return;
         }
         closeQuizMenu();
@@ -5963,7 +6046,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (!state.revealCorrectAnswer) {
                     const hint = document.createElement('p');
                     hint.className = 'results-empty-line';
-                    hint.textContent = "Cliquez sur « Afficher la bonne réponse » pour afficher les emplacements.";
+                    hint.textContent = "Cliquez sur «\u00a0Afficher la bonne réponse\u00a0» pour afficher les emplacements.";
                     statsContainer.appendChild(hint);
                 }
             }
@@ -7458,6 +7541,32 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // Ouvre l'éditeur sur un questionnaire vierge.
+    function startNewQuiz() {
+        state.code = null;
+        state.runId = null;
+        state.quizTitle = '';
+        state.participantReportEnabled = false;
+        state.requireParticipantName = true;
+        state.batch = [];
+        state.currentIndex = 0;
+        state.liveActive = false;
+        state.latestQuestionSignature = '';
+        localStorage.removeItem(SESSION_CODE_KEY);
+        localStorage.removeItem(BATCH_STATE_KEY);
+        renderBatchEditor();
+        if (quizTitleInput) {
+            quizTitleInput.value = '';
+        }
+        if (participantReportEnabledInput) {
+            participantReportEnabledInput.checked = false;
+        }
+        if (requireParticipantNameInput) {
+            requireParticipantNameInput.checked = true;
+        }
+        showBuilderView();
+    }
+
     function setupPresenterHandlers() {
         document.getElementById('codeDisplay')?.addEventListener('click', async function(event) {
             const copyBtn = event.target.closest('.code-copy-btn');
@@ -7495,29 +7604,12 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 1600);
         });
 
-        startNewQuizBtn?.addEventListener('click', function() {
-            state.code = null;
-            state.runId = null;
-            state.quizTitle = '';
-            state.participantReportEnabled = false;
-            state.requireParticipantName = true;
-            state.batch = [];
-            state.currentIndex = 0;
-            state.liveActive = false;
-            state.latestQuestionSignature = '';
-            localStorage.removeItem(SESSION_CODE_KEY);
-            localStorage.removeItem(BATCH_STATE_KEY);
-            renderBatchEditor();
-            if (quizTitleInput) {
-                quizTitleInput.value = '';
+        homeNewBtn?.addEventListener('click', function() {
+            if (quizMenuAnchor === homeNewBtn) {
+                closeQuizMenu();
+            } else {
+                openNewMenu(homeNewBtn);
             }
-            if (participantReportEnabledInput) {
-                participantReportEnabledInput.checked = false;
-            }
-            if (requireParticipantNameInput) {
-                requireParticipantNameInput.checked = true;
-            }
-            showBuilderView();
         });
 
         backHomeBtn?.addEventListener('click', async function() {
@@ -7525,10 +7617,6 @@ document.addEventListener('DOMContentLoaded', function() {
             await syncEditorToServer({ force: true });
             showHomeView();
             loadOwnedQuizzes();
-        });
-
-        importQuizMdBtn?.addEventListener('click', function() {
-            openImportMarkdownModal();
         });
 
         importQuizMdInput?.addEventListener('change', async function() {
@@ -7767,7 +7855,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const action = actionBtn.dataset.action || '';
             if (action === 'new-quiz') {
-                startNewQuizBtn?.click();
+                startNewQuiz();
                 return;
             }
             if (action === 'filter-tag') {
@@ -7822,7 +7910,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     return;
                 }
                 const confirmed = await window.AudienceDialog.confirm({
-                    title: `Supprimer le dossier « ${folder.name || 'Sans nom'} » ?`,
+                    title: `Supprimer le dossier «\u00a0${folder.name || 'Sans nom'}\u00a0»\u00a0?`,
                     message: "Les questionnaires qu'il contient ne sont pas supprimés : ils reviennent sur l'accueil.",
                     confirmLabel: 'Supprimer le dossier',
                     tone: 'danger',
@@ -7895,7 +7983,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             const confirmed = await window.AudienceDialog.confirm({
-                title: `Supprimer « ${title} » ?`,
+                title: `Supprimer «\u00a0${title}\u00a0»\u00a0?`,
                 message: `Le questionnaire ${code} sera placé dans la corbeille. Vous pourrez le restaurer depuis le bas de l'accueil.`,
                 confirmLabel: 'Mettre à la corbeille',
                 tone: 'danger'

@@ -232,6 +232,19 @@ function admin_list_query(array $overrides = []): string {
     });
     return htmlspecialchars('?' . http_build_query($params), ENT_QUOTES, 'UTF-8');
 }
+
+/** Ligne de contexte sous le titre : comptes, questionnaires, sessions en direct. */
+$pageSubParts = [];
+if ($stats['users'] !== null) {
+    $pageSubParts[] = admin_number($stats['users']) . ' ' . ($stats['users'] > 1 ? 'comptes' : 'compte');
+}
+if ($stats['quizzes'] !== null) {
+    $pageSubParts[] = admin_number($stats['quizzes']) . ' ' . ($stats['quizzes'] > 1 ? 'questionnaires' : 'questionnaire');
+}
+if (!empty($stats['live'])) {
+    $pageSubParts[] = admin_number($stats['live']) . ' ' . ($stats['live'] > 1 ? 'sessions en direct' : 'session en direct');
+}
+$pageSub = $pageSubParts ? implode(' · ', $pageSubParts) : 'Comptes, activité et état du site';
 ?>
 <!doctype html>
 <html lang="fr">
@@ -257,249 +270,254 @@ function admin_list_query(array $overrides = []): string {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="styles.css?v=20261121y">
+    <link rel="stylesheet" href="styles.css?v=20261128q">
 </head>
 <body class="page-admin">
 <div id="accountBar" class="account-bar"></div>
 <div class="wrap">
-    <div class="top">
-        <div class="page-top-brand">
-            <div class="page-brand-line">
-                <a href="index.html" aria-label="Retour à l'accueil Audience">
-                    <img src="img/logo/logo.png" alt="Logo Audience" class="page-brand-logo">
-                </a>
-                <h1 class="page-title">Audience</h1>
-            </div>
-            <p class="page-site-tagline">Créez vos questions et affichez les réponses en direct</p>
+    <header class="page-header">
+        <div class="page-heading">
+            <h1>Administration</h1>
+            <p class="page-sub"><?= htmlspecialchars($pageSub, ENT_QUOTES, 'UTF-8') ?></p>
         </div>
-    </div>
+    </header>
 
     <?php if ($ok !== ''): ?><p class="msg-ok admin-flash"><?= htmlspecialchars($ok, ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
     <?php if ($error !== ''): ?><p class="msg-err admin-flash"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-    <div class="card admin-overview">
-        <h2><i class="fa-solid fa-chart-simple" aria-hidden="true"></i>Vue d'ensemble</h2>
-        <div class="admin-stats">
-            <div class="admin-stat">
-                <span class="admin-stat-label"><i class="fa-solid fa-users" aria-hidden="true"></i>Utilisateurs</span>
-                <strong class="admin-stat-value"><?= admin_number($stats['users']) ?></strong>
-                <span class="admin-stat-sub"><?= admin_number($stats['usersActive30']) ?> actifs sur 30 jours · <?= admin_number($stats['usersNew30']) ?> nouveaux</span>
-            </div>
-            <div class="admin-stat">
-                <span class="admin-stat-label"><i class="fa-solid fa-user-shield" aria-hidden="true"></i>Administrateurs</span>
-                <strong class="admin-stat-value"><?= admin_number($stats['admins']) ?></strong>
-                <span class="admin-stat-sub"><?= admin_number($stats['disabled']) ?> compte(s) désactivé(s) · <?= admin_number($stats['usersNever']) ?> jamais connecté(s)</span>
-            </div>
-            <div class="admin-stat">
-                <span class="admin-stat-label"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Questionnaires</span>
-                <strong class="admin-stat-value"><?= admin_number($stats['quizzes']) ?></strong>
-                <span class="admin-stat-sub"><?= admin_number($stats['questions']) ?> questions · <?= admin_number($stats['folders']) ?> dossiers · <?= admin_number($stats['quizzesTrash']) ?> en corbeille</span>
-            </div>
-            <div class="admin-stat">
-                <span class="admin-stat-label"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>En direct</span>
-                <strong class="admin-stat-value"><?= admin_number($stats['live']) ?></strong>
-                <span class="admin-stat-sub">session(s) lancée(s) en ce moment</span>
-            </div>
-            <div class="admin-stat">
-                <span class="admin-stat-label"><i class="fa-solid fa-reply-all" aria-hidden="true"></i>Réponses</span>
-                <strong class="admin-stat-value"><?= admin_number($stats['responses']) ?></strong>
-                <span class="admin-stat-sub">+<?= admin_number($stats['responses7']) ?> ces 7 derniers jours</span>
-            </div>
-            <div class="admin-stat">
-                <span class="admin-stat-label"><i class="fa-solid fa-user-group" aria-hidden="true"></i>Participants</span>
-                <strong class="admin-stat-value"><?= admin_number($stats['participants30']) ?></strong>
-                <span class="admin-stat-sub">appareils distincts sur 30 jours</span>
-            </div>
-        </div>
-        <div class="admin-activity">
-            <div class="admin-activity-head">
-                <span class="admin-stat-label"><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Réponses par jour</span>
-                <span class="admin-activity-total"><?= admin_number($activityTotal) ?> sur 14 jours</span>
-            </div>
-            <div class="admin-activity-chart" role="img" aria-label="Réponses par jour sur les 14 derniers jours">
-                <?php foreach ($activityDays as $day => $count): ?>
-                    <?php $ratio = $count / $activityMax; $dayTs = strtotime($day); ?>
-                    <div class="admin-activity-col" title="<?= htmlspecialchars(admin_date($day) . ' : ' . admin_number($count) . ' réponse(s)', ENT_QUOTES, 'UTF-8') ?>">
-                        <span class="admin-activity-bar<?= $count === 0 ? ' is-empty' : '' ?>" style="--h: <?= number_format(max($ratio, $count > 0 ? 0.04 : 0), 3, '.', '') ?>"></span>
-                        <span class="admin-activity-day"><?= (int)date('j', $dayTs) ?></span>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </div>
-    <div class="card">
-        <h2><i class="fa-solid fa-user-plus" aria-hidden="true"></i>Créer un utilisateur</h2>
-        <form method="post" action="<?= admin_list_query(['page' => 1]) ?>" autocomplete="off">
-            <input type="hidden" name="action" value="create">
-            <div class="row">
-                <div>
-                    <label for="username">Nom d'utilisateur</label>
-                    <input id="username" type="text" name="username" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <section class="page-section">
+        <h2 class="page-section-title"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i>Vue d'ensemble</h2>
+        <div class="card admin-overview">
+            <div class="admin-stats">
+                <div class="admin-stat">
+                    <span class="admin-stat-label"><i class="fa-solid fa-users" aria-hidden="true"></i>Utilisateurs</span>
+                    <strong class="admin-stat-value"><?= admin_number($stats['users']) ?></strong>
+                    <span class="admin-stat-sub"><?= admin_number($stats['usersActive30']) ?> actifs sur 30 jours · <?= admin_number($stats['usersNew30']) ?> nouveaux</span>
                 </div>
-                <div>
-                    <label for="email">Email</label>
-                    <input id="email" type="email" name="email" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+                <div class="admin-stat">
+                    <span class="admin-stat-label"><i class="fa-solid fa-user-shield" aria-hidden="true"></i>Administrateurs</span>
+                    <strong class="admin-stat-value"><?= admin_number($stats['admins']) ?></strong>
+                    <span class="admin-stat-sub"><?= admin_number($stats['disabled']) ?> compte(s) désactivé(s) · <?= admin_number($stats['usersNever']) ?> jamais connecté(s)</span>
                 </div>
-                <div>
-                    <label for="password">Mot de passe</label>
-                    <input id="password" type="password" name="password" minlength="8" required autocomplete="new-password">
+                <div class="admin-stat">
+                    <span class="admin-stat-label"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Questionnaires</span>
+                    <strong class="admin-stat-value"><?= admin_number($stats['quizzes']) ?></strong>
+                    <span class="admin-stat-sub"><?= admin_number($stats['questions']) ?> questions · <?= admin_number($stats['folders']) ?> dossiers · <?= admin_number($stats['quizzesTrash']) ?> en corbeille</span>
                 </div>
-                <div>
-                    <label for="role">Rôle</label>
-                    <select id="role" name="role">
-                        <option value="presenter">Présentateur</option>
-                        <option value="admin">Admin</option>
-                    </select>
+                <div class="admin-stat">
+                    <span class="admin-stat-label"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>En direct</span>
+                    <strong class="admin-stat-value"><?= admin_number($stats['live']) ?></strong>
+                    <span class="admin-stat-sub">session(s) lancée(s) en ce moment</span>
+                </div>
+                <div class="admin-stat">
+                    <span class="admin-stat-label"><i class="fa-solid fa-reply-all" aria-hidden="true"></i>Réponses</span>
+                    <strong class="admin-stat-value"><?= admin_number($stats['responses']) ?></strong>
+                    <span class="admin-stat-sub">+<?= admin_number($stats['responses7']) ?> ces 7 derniers jours</span>
+                </div>
+                <div class="admin-stat">
+                    <span class="admin-stat-label"><i class="fa-solid fa-user-group" aria-hidden="true"></i>Participants</span>
+                    <strong class="admin-stat-value"><?= admin_number($stats['participants30']) ?></strong>
+                    <span class="admin-stat-sub">appareils distincts sur 30 jours</span>
                 </div>
             </div>
-            <div class="form-actions">
-                <button type="submit">Créer le compte</button>
-            </div>
-        </form>
-    </div>
-
-    <div class="card" id="accountsSection">
-        <h2><i class="fa-solid fa-users" aria-hidden="true"></i>Comptes existants <span class="admin-count"><?= admin_number($totalUsers) ?></span></h2>
-        <form method="get" action="#accountsSection" class="admin-filters" role="search">
-            <input type="hidden" name="per_page" value="<?= $usersPerPage ?>">
-            <label class="admin-search">
-                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                <input type="search" name="q" value="<?= htmlspecialchars($searchQuery, ENT_QUOTES, 'UTF-8') ?>" placeholder="Rechercher un nom ou un email" aria-label="Rechercher un compte">
-            </label>
-            <select name="role" aria-label="Filtrer les comptes" onchange="this.form.submit()">
-                <option value=""<?= $roleFilter === '' ? ' selected' : '' ?>>Tous les comptes</option>
-                <option value="admin"<?= $roleFilter === 'admin' ? ' selected' : '' ?>>Administrateurs</option>
-                <option value="presenter"<?= $roleFilter === 'presenter' ? ' selected' : '' ?>>Présentateurs</option>
-                <option value="disabled"<?= $roleFilter === 'disabled' ? ' selected' : '' ?>>Désactivés</option>
-            </select>
-            <button type="submit" class="secondary-btn">Rechercher</button>
-            <?php if ($searchQuery !== '' || $roleFilter !== ''): ?>
-                <a class="admin-clear-filters" href="?per_page=<?= $usersPerPage ?>#accountsSection"><i class="fa-solid fa-xmark" aria-hidden="true"></i>Effacer</a>
-            <?php endif; ?>
-        </form>
-        <div class="accounts-table-scroll">
-            <table>
-                <thead>
-                    <tr><th>Compte</th><th>Rôle</th><th>Statut</th><th>Questionnaires</th><th>Créé le</th><th>Dernière connexion</th><th class="admin-actions-col"><span class="sr-only">Actions</span></th></tr>
-                </thead>
-                <tbody>
-                <?php if (count($usersPage) === 0): ?>
-                    <tr><td colspan="7" class="admin-empty">Aucun compte ne correspond.</td></tr>
-                <?php endif; ?>
-                <?php foreach ($usersPage as $u): ?>
-                    <?php
-                        $uid = (int)$u['id'];
-                        $isSelf = $uid === $adminId;
-                        $isAdminRole = (string)$u['role'] === 'admin';
-                        $isActive = (string)$u['status'] === 'active';
-                        $uname = (string)$u['username'];
-                        $quizCount = (int)($u['quiz_count'] ?? 0);
-                        $lastLoginAt = trim((string)($u['last_login_at'] ?? ''));
-                    ?>
-                    <tr class="<?= $isActive ? '' : 'is-disabled' ?>">
-                        <td>
-                            <div class="admin-user">
-                                <span class="admin-avatar" aria-hidden="true"><?= htmlspecialchars(mb_strtoupper(mb_substr($uname !== '' ? $uname : '?', 0, 1)), ENT_QUOTES, 'UTF-8') ?></span>
-                                <span class="admin-user-text">
-                                    <strong><?= htmlspecialchars($uname, ENT_QUOTES, 'UTF-8') ?><?php if ($isSelf): ?> <span class="admin-chip is-self">Vous</span><?php endif; ?></strong>
-                                    <small><?= htmlspecialchars((string)$u['email'], ENT_QUOTES, 'UTF-8') ?></small>
-                                </span>
-                            </div>
-                        </td>
-                        <td><span class="admin-chip <?= $isAdminRole ? 'is-admin' : '' ?>"><?= $isAdminRole ? 'Admin' : 'Présentateur' ?></span></td>
-                        <td><span class="admin-status <?= $isActive ? 'is-active' : 'is-disabled' ?>"><?= $isActive ? 'Actif' : 'Désactivé' ?></span></td>
-                        <td class="is-num"><?= number_format($quizCount, 0, ',', ' ') ?></td>
-                        <td><?= htmlspecialchars(admin_date((string)$u['created_at']), ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= $lastLoginAt !== '' ? htmlspecialchars(admin_date($lastLoginAt, true), ENT_QUOTES, 'UTF-8') : '<span class="admin-muted">Jamais</span>' ?></td>
-                        <td class="admin-actions-col">
-                            <?php if (!$isSelf): ?>
-                            <div class="admin-row-actions">
-                                <form method="post" action="<?= admin_list_query() ?>#accountsSection">
-                                    <input type="hidden" name="action" value="set_role">
-                                    <input type="hidden" name="user_id" value="<?= $uid ?>">
-                                    <input type="hidden" name="role" value="<?= $isAdminRole ? 'presenter' : 'admin' ?>">
-                                    <button type="submit" class="admin-icon-btn" title="<?= $isAdminRole ? 'Rendre présentateur' : 'Rendre administrateur' ?>" aria-label="<?= $isAdminRole ? 'Rendre présentateur' : 'Rendre administrateur' ?> : <?= htmlspecialchars($uname, ENT_QUOTES, 'UTF-8') ?>">
-                                        <i class="fa-solid <?= $isAdminRole ? 'fa-user-minus' : 'fa-user-shield' ?>" aria-hidden="true"></i>
-                                    </button>
-                                </form>
-                                <form method="post" action="<?= admin_list_query() ?>#accountsSection"<?php if ($isActive): ?> data-confirm-title="Désactiver @<?= htmlspecialchars($uname, ENT_QUOTES, 'UTF-8') ?> ?" data-confirm-message="Ce compte ne pourra plus se connecter et sera déconnecté immédiatement. Ses questionnaires sont conservés ; vous pourrez le réactiver à tout moment." data-confirm-label="Désactiver" data-confirm-icon="fa-ban"<?php endif; ?>>
-                                    <input type="hidden" name="action" value="set_status">
-                                    <input type="hidden" name="user_id" value="<?= $uid ?>">
-                                    <input type="hidden" name="status" value="<?= $isActive ? 'disabled' : 'active' ?>">
-                                    <button type="submit" class="admin-icon-btn" title="<?= $isActive ? 'Désactiver le compte' : 'Réactiver le compte' ?>" aria-label="<?= $isActive ? 'Désactiver' : 'Réactiver' ?> : <?= htmlspecialchars($uname, ENT_QUOTES, 'UTF-8') ?>">
-                                        <i class="fa-solid <?= $isActive ? 'fa-ban' : 'fa-circle-check' ?>" aria-hidden="true"></i>
-                                    </button>
-                                </form>
-                                <form method="post" action="<?= admin_list_query() ?>#accountsSection" data-confirm-title="Supprimer @<?= htmlspecialchars($uname, ENT_QUOTES, 'UTF-8') ?> ?" data-confirm-message="Le compte et ses <?= $quizCount ?> questionnaire(s), avec toutes leurs réponses et ses dossiers, seront effacés définitivement. Cette action est irréversible." data-confirm-label="Supprimer le compte" data-confirm-icon="fa-trash">
-                                    <input type="hidden" name="action" value="delete_user">
-                                    <input type="hidden" name="user_id" value="<?= $uid ?>">
-                                    <button type="submit" class="admin-icon-btn is-danger" title="Supprimer le compte" aria-label="Supprimer le compte : <?= htmlspecialchars($uname, ENT_QUOTES, 'UTF-8') ?>">
-                                        <i class="fa-solid fa-trash" aria-hidden="true"></i>
-                                    </button>
-                                </form>
-                            </div>
-                            <?php endif; ?>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-                </tbody>
-            </table>
-        </div>
-        <div class="accounts-pagination-row">
-            <?php if ($totalPages > 1): ?>
-                <nav class="accounts-pagination" aria-label="Pagination des comptes utilisateurs">
-                    <?php for ($page = 1; $page <= $totalPages; $page += 1): ?>
-                        <?php if ($page === $currentPage): ?>
-                            <span class="accounts-page-link is-current" aria-current="page"><?= $page ?></span>
-                        <?php else: ?>
-                            <a class="accounts-page-link" href="<?= admin_list_query(['page' => $page]) ?>#accountsSection"><?= $page ?></a>
-                        <?php endif; ?>
-                    <?php endfor; ?>
-                </nav>
-            <?php endif; ?>
-            <form method="get" action="" class="accounts-page-size-form">
-                <input type="hidden" name="page" value="1">
-                <?php if ($searchQuery !== ''): ?><input type="hidden" name="q" value="<?= htmlspecialchars($searchQuery, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
-                <?php if ($roleFilter !== ''): ?><input type="hidden" name="role" value="<?= htmlspecialchars($roleFilter, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
-                <label for="accountsPerPage">Utilisateurs par page</label>
-                <select id="accountsPerPage" name="per_page" onchange="this.form.submit()">
-                    <?php foreach ($allowedUsersPerPage as $perPageOption): ?>
-                        <option value="<?= $perPageOption ?>"<?= $perPageOption === $usersPerPage ? ' selected' : '' ?>><?= $perPageOption ?></option>
+            <div class="admin-activity">
+                <div class="admin-activity-head">
+                    <span class="admin-stat-label"><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Réponses par jour</span>
+                    <span class="admin-activity-total"><?= admin_number($activityTotal) ?> sur 14 jours</span>
+                </div>
+                <div class="admin-activity-chart" role="img" aria-label="Réponses par jour sur les 14 derniers jours">
+                    <?php foreach ($activityDays as $day => $count): ?>
+                        <?php $ratio = $count / $activityMax; $dayTs = strtotime($day); ?>
+                        <div class="admin-activity-col" title="<?= htmlspecialchars(admin_date($day) . ' : ' . admin_number($count) . ' réponse(s)', ENT_QUOTES, 'UTF-8') ?>">
+                            <span class="admin-activity-bar<?= $count === 0 ? ' is-empty' : '' ?>" style="--h: <?= number_format(max($ratio, $count > 0 ? 0.04 : 0), 3, '.', '') ?>"></span>
+                            <span class="admin-activity-day"><?= (int)date('j', $dayTs) ?></span>
+                        </div>
                     <?php endforeach; ?>
-                </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section">
+        <h2 class="page-section-title"><i class="fa-solid fa-user-plus" aria-hidden="true"></i>Créer un utilisateur</h2>
+        <div class="card">
+            <form method="post" action="<?= admin_list_query(['page' => 1]) ?>" autocomplete="off">
+                <input type="hidden" name="action" value="create">
+                <div class="row">
+                    <div>
+                        <label for="username">Nom d'utilisateur</label>
+                        <input id="username" type="text" name="username" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input id="email" type="email" name="email" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+                    </div>
+                    <div>
+                        <label for="password">Mot de passe</label>
+                        <input id="password" type="password" name="password" minlength="8" required autocomplete="new-password">
+                    </div>
+                    <div>
+                        <label for="role">Rôle</label>
+                        <select id="role" name="role">
+                            <option value="presenter">Présentateur</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Créer le compte</button>
+                </div>
             </form>
         </div>
-    </div>
+    </section>
 
-    <div class="card">
-        <h2><i class="fa-solid fa-stethoscope" aria-hidden="true"></i>Diagnostic système</h2>
-        <p>Vérifie la base de données et les dossiers critiques. Réservé aux administrateurs connectés.</p>
-        <div class="form-actions healthcheck-actions">
-            <button type="button" id="runHealthcheckBtn" class="secondary-btn">
-                <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>Lancer
-            </button>
-            <button type="button" id="purgeOrphansBtn" class="danger-btn">
-                <i class="fa-solid fa-trash-can" aria-hidden="true"></i>Purger les orphelins
-            </button>
-        </div>
-        <div id="healthcheckPanel" class="healthcheck-panel hidden" aria-live="polite">
-            <div class="healthcheck-summary-row">
-                <span id="healthcheckBadge" class="healthcheck-badge">Diagnostic en attente</span>
-                <span id="healthcheckTimestamp" class="healthcheck-timestamp"></span>
+    <section class="page-section" id="accountsSection">
+        <h2 class="page-section-title"><i class="fa-solid fa-users" aria-hidden="true"></i>Comptes existants <span class="admin-count"><?= admin_number($totalUsers) ?></span></h2>
+        <div class="card">
+            <form method="get" action="#accountsSection" class="admin-filters" role="search">
+                <input type="hidden" name="per_page" value="<?= $usersPerPage ?>">
+                <label class="admin-search">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" name="q" value="<?= htmlspecialchars($searchQuery, ENT_QUOTES, 'UTF-8') ?>" placeholder="Rechercher un nom ou un email" aria-label="Rechercher un compte">
+                </label>
+                <select name="role" aria-label="Filtrer les comptes" onchange="this.form.submit()">
+                    <option value=""<?= $roleFilter === '' ? ' selected' : '' ?>>Tous les comptes</option>
+                    <option value="admin"<?= $roleFilter === 'admin' ? ' selected' : '' ?>>Administrateurs</option>
+                    <option value="presenter"<?= $roleFilter === 'presenter' ? ' selected' : '' ?>>Présentateurs</option>
+                    <option value="disabled"<?= $roleFilter === 'disabled' ? ' selected' : '' ?>>Désactivés</option>
+                </select>
+                <button type="submit" class="secondary-btn">Rechercher</button>
+                <?php if ($searchQuery !== '' || $roleFilter !== ''): ?>
+                    <a class="admin-clear-filters" href="?per_page=<?= $usersPerPage ?>#accountsSection"><i class="fa-solid fa-xmark" aria-hidden="true"></i>Effacer</a>
+                <?php endif; ?>
+            </form>
+            <div class="accounts-table-scroll">
+                <table>
+                    <thead>
+                        <tr><th>Compte</th><th>Rôle</th><th>Statut</th><th>Questionnaires</th><th>Créé le</th><th>Dernière connexion</th><th class="admin-actions-col"><span class="sr-only">Actions</span></th></tr>
+                    </thead>
+                    <tbody>
+                    <?php if (count($usersPage) === 0): ?>
+                        <tr><td colspan="7" class="admin-empty">Aucun compte ne correspond.</td></tr>
+                    <?php endif; ?>
+                    <?php foreach ($usersPage as $u): ?>
+                        <?php
+                            $uid = (int)$u['id'];
+                            $isSelf = $uid === $adminId;
+                            $isAdminRole = (string)$u['role'] === 'admin';
+                            $isActive = (string)$u['status'] === 'active';
+                            $uname = (string)$u['username'];
+                            $quizCount = (int)($u['quiz_count'] ?? 0);
+                            $lastLoginAt = trim((string)($u['last_login_at'] ?? ''));
+                        ?>
+                        <tr class="<?= $isActive ? '' : 'is-disabled' ?>">
+                            <td>
+                                <div class="admin-user">
+                                    <span class="admin-avatar" aria-hidden="true"><?= htmlspecialchars(mb_strtoupper(mb_substr($uname !== '' ? $uname : '?', 0, 1)), ENT_QUOTES, 'UTF-8') ?></span>
+                                    <span class="admin-user-text">
+                                        <strong><?= htmlspecialchars($uname, ENT_QUOTES, 'UTF-8') ?><?php if ($isSelf): ?> <span class="admin-chip is-self">Vous</span><?php endif; ?></strong>
+                                        <small><?= htmlspecialchars((string)$u['email'], ENT_QUOTES, 'UTF-8') ?></small>
+                                    </span>
+                                </div>
+                            </td>
+                            <td><span class="admin-chip <?= $isAdminRole ? 'is-admin' : '' ?>"><?= $isAdminRole ? 'Admin' : 'Présentateur' ?></span></td>
+                            <td><span class="admin-status <?= $isActive ? 'is-active' : 'is-disabled' ?>"><?= $isActive ? 'Actif' : 'Désactivé' ?></span></td>
+                            <td class="is-num"><?= number_format($quizCount, 0, ',', ' ') ?></td>
+                            <td><?= htmlspecialchars(admin_date((string)$u['created_at']), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= $lastLoginAt !== '' ? htmlspecialchars(admin_date($lastLoginAt, true), ENT_QUOTES, 'UTF-8') : '<span class="admin-muted">Jamais</span>' ?></td>
+                            <td class="admin-actions-col">
+                                <?php if (!$isSelf): ?>
+                                <div class="admin-row-actions">
+                                    <form method="post" action="<?= admin_list_query() ?>#accountsSection">
+                                        <input type="hidden" name="action" value="set_role">
+                                        <input type="hidden" name="user_id" value="<?= $uid ?>">
+                                        <input type="hidden" name="role" value="<?= $isAdminRole ? 'presenter' : 'admin' ?>">
+                                        <button type="submit" class="admin-icon-btn" title="<?= $isAdminRole ? 'Rendre présentateur' : 'Rendre administrateur' ?>" aria-label="<?= $isAdminRole ? 'Rendre présentateur' : 'Rendre administrateur' ?> : <?= htmlspecialchars($uname, ENT_QUOTES, 'UTF-8') ?>">
+                                            <i class="fa-solid <?= $isAdminRole ? 'fa-user-minus' : 'fa-user-shield' ?>" aria-hidden="true"></i>
+                                        </button>
+                                    </form>
+                                    <form method="post" action="<?= admin_list_query() ?>#accountsSection"<?php if ($isActive): ?> data-confirm-title="Désactiver @<?= htmlspecialchars($uname, ENT_QUOTES, 'UTF-8') ?> ?" data-confirm-message="Ce compte ne pourra plus se connecter et sera déconnecté immédiatement. Ses questionnaires sont conservés ; vous pourrez le réactiver à tout moment." data-confirm-label="Désactiver" data-confirm-icon="fa-ban"<?php endif; ?>>
+                                        <input type="hidden" name="action" value="set_status">
+                                        <input type="hidden" name="user_id" value="<?= $uid ?>">
+                                        <input type="hidden" name="status" value="<?= $isActive ? 'disabled' : 'active' ?>">
+                                        <button type="submit" class="admin-icon-btn" title="<?= $isActive ? 'Désactiver le compte' : 'Réactiver le compte' ?>" aria-label="<?= $isActive ? 'Désactiver' : 'Réactiver' ?> : <?= htmlspecialchars($uname, ENT_QUOTES, 'UTF-8') ?>">
+                                            <i class="fa-solid <?= $isActive ? 'fa-ban' : 'fa-circle-check' ?>" aria-hidden="true"></i>
+                                        </button>
+                                    </form>
+                                    <form method="post" action="<?= admin_list_query() ?>#accountsSection" data-confirm-title="Supprimer @<?= htmlspecialchars($uname, ENT_QUOTES, 'UTF-8') ?> ?" data-confirm-message="Le compte et ses <?= $quizCount ?> questionnaire(s), avec toutes leurs réponses et ses dossiers, seront effacés définitivement. Cette action est irréversible." data-confirm-label="Supprimer le compte" data-confirm-icon="fa-trash">
+                                        <input type="hidden" name="action" value="delete_user">
+                                        <input type="hidden" name="user_id" value="<?= $uid ?>">
+                                        <button type="submit" class="admin-icon-btn is-danger" title="Supprimer le compte" aria-label="Supprimer le compte : <?= htmlspecialchars($uname, ENT_QUOTES, 'UTF-8') ?>">
+                                            <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
             </div>
-            <div id="healthcheckCards" class="healthcheck-cards"></div>
-            <details class="healthcheck-raw">
-                <summary>Voir le JSON brut</summary>
-                <pre id="healthcheckOutput"></pre>
-            </details>
+            <div class="accounts-pagination-row">
+                <?php if ($totalPages > 1): ?>
+                    <nav class="accounts-pagination" aria-label="Pagination des comptes utilisateurs">
+                        <?php for ($page = 1; $page <= $totalPages; $page += 1): ?>
+                            <?php if ($page === $currentPage): ?>
+                                <span class="accounts-page-link is-current" aria-current="page"><?= $page ?></span>
+                            <?php else: ?>
+                                <a class="accounts-page-link" href="<?= admin_list_query(['page' => $page]) ?>#accountsSection"><?= $page ?></a>
+                            <?php endif; ?>
+                        <?php endfor; ?>
+                    </nav>
+                <?php endif; ?>
+                <form method="get" action="" class="accounts-page-size-form">
+                    <input type="hidden" name="page" value="1">
+                    <?php if ($searchQuery !== ''): ?><input type="hidden" name="q" value="<?= htmlspecialchars($searchQuery, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
+                    <?php if ($roleFilter !== ''): ?><input type="hidden" name="role" value="<?= htmlspecialchars($roleFilter, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
+                    <label for="accountsPerPage">Utilisateurs par page</label>
+                    <select id="accountsPerPage" name="per_page" onchange="this.form.submit()">
+                        <?php foreach ($allowedUsersPerPage as $perPageOption): ?>
+                            <option value="<?= $perPageOption ?>"<?= $perPageOption === $usersPerPage ? ' selected' : '' ?>><?= $perPageOption ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </form>
+            </div>
         </div>
-    </div>
+    </section>
+
+    <section class="page-section">
+        <h2 class="page-section-title"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i>Diagnostic système</h2>
+        <div class="card">
+            <p>Vérifie la base de données et les dossiers critiques. Réservé aux administrateurs connectés.</p>
+            <div class="form-actions healthcheck-actions">
+                <button type="button" id="runHealthcheckBtn" class="secondary-btn">
+                    <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>Lancer
+                </button>
+                <button type="button" id="purgeOrphansBtn" class="danger-btn">
+                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i>Purger les orphelins
+                </button>
+            </div>
+            <div id="healthcheckPanel" class="healthcheck-panel hidden" aria-live="polite">
+                <div class="healthcheck-summary-row">
+                    <span id="healthcheckBadge" class="healthcheck-badge">Diagnostic en attente</span>
+                    <span id="healthcheckTimestamp" class="healthcheck-timestamp"></span>
+                </div>
+                <div id="healthcheckCards" class="healthcheck-cards"></div>
+                <details class="healthcheck-raw">
+                    <summary>Voir le JSON brut</summary>
+                    <pre id="healthcheckOutput"></pre>
+                </details>
+            </div>
+        </div>
+    </section>
 
     <footer class="footer" data-animate="fade-up" data-delay="700" data-site-footer></footer>
 </div>
-<script src="site-nav.js?v=20261121v"></script>
-<script src="site-footer.js?v=20261121b"></script>
-<script src="theme.js?v=20261122a"></script>
+<script src="site-nav.js?v=20261128c"></script>
+<script src="site-footer.js?v=20261128b"></script>
+<script src="theme.js?v=20261128b"></script>
 <script src="client-common.js?v=20261121s"></script>
 <script>
     document.addEventListener('submit', async function(event) {

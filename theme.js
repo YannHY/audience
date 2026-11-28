@@ -36,6 +36,19 @@ function applyThemeFromStorage() {
     return isDark;
 }
 
+// Anime l'icône du bouton de thème (la barre de navigation) sans bouger le bouton lui-même :
+// son infobulle est un élément enfant et tournerait avec lui.
+function animateThemeIcon(button, keyframes, options) {
+    const icon = button.querySelector('i');
+    if (!icon || typeof icon.animate !== 'function') {
+        return;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+    icon.animate(keyframes, options);
+}
+
 function updateThemeToggleLabel(button, isDark) {
     if (!button) {
         return;
@@ -45,7 +58,12 @@ function updateThemeToggleLabel(button, isDark) {
         ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
         : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
     button.setAttribute('aria-label', label);
-    button.setAttribute('title', label);
+    if (button.hasAttribute('data-tooltip')) {
+        button.setAttribute('data-tooltip', label);
+        button.removeAttribute('title');
+    } else {
+        button.setAttribute('title', label);
+    }
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -77,8 +95,17 @@ document.addEventListener('DOMContentLoaded', function() {
         const nextDark = !currentlyDark;
         themePreference = nextDark ? 'dark' : 'light';
 
-        button.style.transition = 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
-        button.style.transform = 'rotate(360deg) scale(0.85)';
+        // Le bouton de la barre de navigation porte une infobulle : seule l'icône tourne.
+        const iconOnly = button.hasAttribute('data-tooltip');
+        if (iconOnly) {
+            animateThemeIcon(button, [
+                { transform: 'rotate(0deg) scale(1)', opacity: 1 },
+                { transform: 'rotate(120deg) scale(0.4)', opacity: 0 }
+            ], { duration: 200, easing: 'ease-in', fill: 'forwards' });
+        } else {
+            button.style.transition = 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+            button.style.transform = 'rotate(360deg) scale(0.85)';
+        }
 
         setTimeout(function() {
             applyDarkMode(nextDark);
@@ -92,7 +119,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
             updateThemeToggleLabel(button, nextDark);
 
-            button.style.transform = 'rotate(0deg) scale(1)';
+            if (iconOnly) {
+                animateThemeIcon(button, [
+                    { transform: 'rotate(-120deg) scale(0.4)', opacity: 0 },
+                    { transform: 'rotate(0deg) scale(1)', opacity: 1 }
+                ], { duration: 240, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+            } else {
+                button.style.transform = 'rotate(0deg) scale(1)';
+            }
         }, 200);
     });
 });

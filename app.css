@@ -53,7 +53,6 @@
     }
 }
 
-.page-mac > .account-bar,
 .page-mac > .footer {
     width: calc(100% - 40px);
     margin-left: auto;
@@ -61,7 +60,63 @@
 }
 
 .page-mac > .account-bar {
-    margin-top: 20px;
+    width: calc(100% - 40px);
+    margin: 20px auto 0;
+}
+
+.page-mac .account-nav {
+    background: rgba(255, 255, 255, 0.80);
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+:root.theme-dark .page-mac .account-nav {
+    background: rgba(28, 28, 30, 0.78);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.82);
+}
+
+:root.theme-dark .page-mac .account-menu-btn,
+:root.theme-dark .page-mac .account-burger-btn,
+:root.theme-dark .page-mac .account-bar .theme-toggle-inline {
+    background: #1c1c1e;
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #f5f5f7;
+}
+
+:root.theme-dark .page-mac .account-menu-btn:hover,
+:root.theme-dark .page-mac .account-burger-btn:hover,
+:root.theme-dark .page-mac .account-bar .theme-toggle-inline:hover {
+    background: #2c2c2e;
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+:root.theme-dark .page-mac .account-dropdown,
+:root.theme-dark .page-mac .account-mobile-drawer {
+    background: rgba(28, 28, 30, 0.96);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.theme-light) .page-mac .account-nav {
+        background: rgba(28, 28, 30, 0.78);
+        border-color: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.82);
+    }
+
+    :root:not(.theme-light) .page-mac .account-menu-btn,
+    :root:not(.theme-light) .page-mac .account-burger-btn,
+    :root:not(.theme-light) .page-mac .account-bar .theme-toggle-inline {
+        background: #1c1c1e;
+        border-color: rgba(255, 255, 255, 0.14);
+        color: #f5f5f7;
+    }
+
+    :root:not(.theme-light) .page-mac .account-dropdown,
+    :root:not(.theme-light) .page-mac .account-mobile-drawer {
+        background: rgba(28, 28, 30, 0.96);
+        border-color: rgba(255, 255, 255, 0.14);
+    }
 }
 
 .mac {
@@ -475,6 +530,14 @@
     }
 }
 
+/* Sur téléphone, la barre a la même marge (15 px) que sur les autres pages. */
+@media (max-width: 640px) {
+    .page-mac > .account-bar {
+        width: calc(100% - 30px);
+        margin-top: 15px;
+    }
+}
+
 @media (max-width: 480px) {
     .mac-hero-icon {
         width: 96px;
@@ -485,7 +548,6 @@
         border-radius: 8px;
     }
 
-    .page-mac > .account-bar,
     .page-mac > .footer {
         width: calc(100% - 32px);
     }

@@ -24,50 +24,108 @@
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="styles.css?v=20261122d">
+    <link rel="stylesheet" href="styles.css?v=20261128q">
 </head>
 <body>
     <div id="accountBar" class="account-bar"></div>
 
-    <div class="brand-title">
-        <a href="index.html" aria-label="Retour à l'accueil Audience">
-            <img class="brand-title-logo" src="img/logo/logo.png" alt="Logo Audience">
-        </a>
-        <h1>Audience</h1>
-    </div>
-    <p class="site-tagline">Créez vos questions et affichez les réponses en direct</p>
+    <main class="contact">
+        <header class="contact-header">
+            <div class="contact-heading">
+                <h1>Contact</h1>
+                <p class="contact-sub">Une question, une demande d’accès ou un bug à signaler&nbsp;? Écrivez-moi.</p>
+            </div>
+        </header>
 
-    <main class="legal-page contact-page">
-        <h1><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact</h1>
-        <form id="contactForm" class="contact-form" novalidate>
-            <p class="contact-help">Envoyez votre message.<br>Si celui-ci sollicite un accès à Audience, merci de justifier brièvement votre demande (votre intérêt, vos usages, le public auquel vous le destinez).</p>
+        <div class="contact-layout">
+            <form id="contactForm" class="contact-form" novalidate>
+                <p class="contact-help">Si votre message sollicite un accès à Audience, merci de justifier brièvement votre demande&nbsp;: votre intérêt, vos usages, le public auquel vous le destinez.</p>
 
-            <label for="contactName">Nom</label>
-            <input id="contactName" name="name" type="text" autocomplete="name" required>
+                <div class="contact-row">
+                    <div class="contact-field">
+                        <label for="contactName">Nom</label>
+                        <input id="contactName" name="name" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="contact-field">
+                        <label for="contactEmail">Email</label>
+                        <input id="contactEmail" name="email" type="email" autocomplete="email" required>
+                    </div>
+                </div>
 
-            <label for="contactEmail">Email</label>
-            <input id="contactEmail" name="email" type="email" autocomplete="email" required>
+                <div class="contact-field">
+                    <label for="contactSubject">Sujet</label>
+                    <input id="contactSubject" name="subject" type="text" required>
+                </div>
 
-            <label for="contactSubject">Sujet</label>
-            <input id="contactSubject" name="subject" type="text" required>
+                <div class="contact-field">
+                    <label for="contactMessage">Message</label>
+                    <textarea id="contactMessage" name="message" rows="7" required></textarea>
+                </div>
 
-            <label for="contactMessage">Message</label>
-            <textarea id="contactMessage" name="message" rows="7" required></textarea>
+                <div class="contact-actions">
+                    <button type="submit" class="btn-contact-submit">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                        Envoyer
+                    </button>
+                    <span class="contact-note">Une confirmation vous est envoyée par email.</span>
+                </div>
 
-            <button type="submit" class="btn-contact-submit">
-                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-                Envoyer
-            </button>
+                <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
+            </form>
 
-            <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
-        </form>
+            <aside class="contact-aside">
+                <section class="contact-group" aria-labelledby="contactSocialTitle">
+                    <h2 class="contact-label" id="contactSocialTitle">Me retrouver</h2>
+                    <ul class="contact-card contact-links">
+                        <li>
+                            <a class="contact-link" href="https://www.linkedin.com/in/yann-houry-a2350651/" target="_blank" rel="noopener noreferrer">
+                                <span class="contact-link-icon"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></span>
+                                <span class="contact-link-text"><strong>LinkedIn</strong></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square contact-link-out" aria-hidden="true"></i>
+                                <span class="sr-only">(nouvel onglet)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="contact-link" href="https://github.com/YannHY" target="_blank" rel="noopener noreferrer">
+                                <span class="contact-link-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+                                <span class="contact-link-text"><strong>GitHub</strong></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square contact-link-out" aria-hidden="true"></i>
+                                <span class="sr-only">(nouvel onglet)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="contact-link" href="https://x.com/yannhoury" target="_blank" rel="noopener noreferrer">
+                                <span class="contact-link-icon"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></span>
+                                <span class="contact-link-text"><strong>X</strong></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square contact-link-out" aria-hidden="true"></i>
+                                <span class="sr-only">(nouvel onglet)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="contact-group" aria-labelledby="contactTipsTitle">
+                    <h2 class="contact-label" id="contactTipsTitle">Avant d’écrire</h2>
+                    <ul class="contact-card contact-tips">
+                        <li>
+                            <span class="contact-tip-icon"><i class="fa-solid fa-bug" aria-hidden="true"></i></span>
+                            <span class="contact-tip-text"><strong>Un bug à signaler&nbsp;?</strong><small>Indiquez ce que vous faisiez et le navigateur utilisé.</small></span>
+                        </li>
+                        <li>
+                            <span class="contact-tip-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
+                            <span class="contact-tip-text"><strong>Une question d’usage&nbsp;?</strong><small>La réponse se trouve peut-être dans l’<a href="aide.html">Aide</a>.</small></span>
+                        </li>
+                    </ul>
+                </section>
+            </aside>
+        </div>
     </main>
 
     <footer class="footer" data-site-footer></footer>
 
-    <script src="site-nav.js?v=20261121v"></script>
-    <script src="site-footer.js?v=20261121b"></script>
-    <script src="theme.js?v=20261122a"></script>
+    <script src="site-nav.js?v=20261128c"></script>
+    <script src="site-footer.js?v=20261128b"></script>
+    <script src="theme.js?v=20261128b"></script>
     <script>
         const yearEl = document.getElementById('current-year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();

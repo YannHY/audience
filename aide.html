@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aide - Audience</title>
+    <meta name="description" content="Aide d’Audience : créer, présenter et analyser des questionnaires en direct, organiser sa bibliothèque, importer et exporter en Markdown, applications Mac et iPad.">
     <link rel="icon" type="image/png" sizes="32x32" href="img/icones/favicon-32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="img/icones/favicon-16.png?v=2">
     <link rel="apple-touch-icon" sizes="180x180" href="img/icones/apple-touch-icon.png?v=2">
@@ -24,82 +25,312 @@
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="styles.css?v=20261121y">
+    <link rel="stylesheet" href="styles.css?v=20261128q">
 </head>
 <body>
     <div id="accountBar" class="account-bar"></div>
 
-    <div class="brand-title">
-        <a href="index.html" aria-label="Retour à l'accueil Audience">
-            <img class="brand-title-logo" src="img/logo/logo.png" alt="Logo Audience">
-        </a>
-        <h1>Audience</h1>
-    </div>
-    <p class="site-tagline">Créez vos questions et affichez les réponses en direct</p>
+    <main class="help">
+        <header class="help-header">
+            <div class="help-heading">
+                <h1>Aide</h1>
+                <p class="help-sub">Créer, présenter et analyser vos questionnaires en direct.</p>
+            </div>
+            <div class="help-search" role="search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="helpSearch" placeholder="Rechercher dans l’aide" aria-label="Rechercher dans l’aide" autocomplete="off">
+            </div>
+        </header>
 
-    <main class="legal-page">
-        <h1>Aide</h1>
-        <p><em>Guide rapide d'utilisation de la plateforme Audience</em></p>
+        <div class="help-layout">
+            <nav class="help-toc" aria-label="Sommaire de l’aide">
+                <p class="help-toc-title">Sommaire</p>
+                <ol>
+                    <li><a href="#demarrer">Premiers pas</a></li>
+                    <li><a href="#creer">Créer un questionnaire</a></li>
+                    <li><a href="#types">Types de questions</a></li>
+                    <li><a href="#formules">Mise en forme et formules</a></li>
+                    <li><a href="#presenter">Présenter en direct</a></li>
+                    <li><a href="#resultats">Résultats et bilan</a></li>
+                    <li><a href="#organiser">Organiser vos questionnaires</a></li>
+                    <li><a href="#importer">Importer et exporter</a></li>
+                    <li><a href="#compte">Compte et sécurité</a></li>
+                    <li><a href="#applications">Applications Mac et iPad</a></li>
+                    <li><a href="#conseils">Conseils pratiques</a></li>
+                </ol>
+            </nav>
 
-        <h2><i class="fa-solid fa-square-plus" aria-hidden="true"></i> Créer un questionnaire</h2>
-        <p>Depuis la page d'accueil, utilisez <strong>Créer un nouveau questionnaire</strong> pour ajouter vos questions et vos réponses.</p>
-        <p>Vous pouvez nommer votre questionnaire, ajouter autant de questions que nécessaire, régler le temps de réponse pour chaque question, puis lancer la session.</p>
-        <p>Dans la zone <strong>Préparer un lot de questions</strong>, vous pouvez aussi activer l'option <strong>Autoriser un rapport personnel en fin de questionnaire</strong>. Le créateur du questionnaire choisit donc explicitement si les participants pourront ou non consulter ce rapport une fois la session terminée.</p>
+            <div class="help-content">
 
-        <h2><i class="fa-solid fa-font" aria-hidden="true"></i> Mettre en forme le texte</h2>
-        <p>Dans l'intitulé d'une question, vous pouvez sélectionner du texte pour faire apparaître une barre de mise en forme.</p>
-        <p>Cette barre permet d'appliquer un <strong>gras</strong>, un <em>italique</em>, un <u>soulignement</u>, une liste numérotée ou une liste à puces.</p>
-        <p>Les raccourcis clavier <code>Ctrl/Cmd+B</code>, <code>Ctrl/Cmd+I</code> et <code>Ctrl/Cmd+U</code> sont également disponibles pendant l'édition.</p>
+                <div class="help-quick" id="helpQuick">
+                    <a class="help-quick-card" href="#creer">
+                        <span class="help-quick-num">1</span>
+                        <span class="help-quick-title">Créer</span>
+                        <span class="help-quick-text">Rédigez vos questions ou importez un fichier Markdown.</span>
+                    </a>
+                    <a class="help-quick-card" href="#presenter">
+                        <span class="help-quick-num">2</span>
+                        <span class="help-quick-title">Présenter</span>
+                        <span class="help-quick-text">Partagez le code ou le QR code&nbsp;: le public répond sans compte.</span>
+                    </a>
+                    <a class="help-quick-card" href="#resultats">
+                        <span class="help-quick-num">3</span>
+                        <span class="help-quick-title">Analyser</span>
+                        <span class="help-quick-text">Suivez les réponses en direct, puis exportez le bilan en CSV.</span>
+                    </a>
+                </div>
 
-        <h2><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i> Ajouter des formules mathématiques</h2>
-        <p>Un bouton <strong>∑</strong> est disponible dans le champ de question ainsi que dans les champs de réponses possibles.</p>
-        <p>Il permet d'ouvrir un éditeur de formule et d'insérer une expression mathématique à l'emplacement du curseur.</p>
-        <p>Pour une <strong>question ouverte</strong>, vous pouvez aussi activer l'option <strong>Réponse mathématique</strong> afin que le participant réponde avec un clavier mathématique dédié.</p>
+                <section class="help-section" id="demarrer">
+                    <h2>Premiers pas</h2>
+                    <p>Audience permet de poser des questions à un public et de voir ses réponses arriver en direct. <strong>Vous</strong>, le présentateur, avez besoin d’un compte. <strong>Vos participants</strong>, eux, répondent depuis leur téléphone ou leur ordinateur, sans compte ni installation.</p>
+                    <div class="help-callout">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <div>
+                            <p><strong>Pas encore de compte&nbsp;?</strong> Le site est en version bêta. Pour obtenir un accès, faites une demande depuis la page <a href="contact.html">Contact</a>, en précisant brièvement l’usage que vous comptez en faire.</p>
+                        </div>
+                    </div>
+                    <p>Une fois connecté, vous arrivez sur la page <strong>Questionnaires</strong>&nbsp;: c’est votre bibliothèque, d’où vous créez, présentez et rangez vos questionnaires. La barre de navigation mène aussi à cette aide, à la page <a href="app.html">Applications</a> et au <a href="contact.html">Contact</a>&nbsp;; votre nom, à droite, ouvre le menu du compte.</p>
+                    <p>À la première connexion, une fenêtre vous demande d’accepter les <a href="conditions-utilisation.html">conditions d’utilisation</a>.</p>
+                </section>
 
-        <h2><i class="fa-solid fa-list-check" aria-hidden="true"></i> Types de questions disponibles</h2>
-        <ul>
-            <li><strong>Cases à cocher</strong> : plusieurs réponses possibles parmi plusieurs propositions.</li>
-            <li><strong>Choix unique</strong> : une réponse choisie parmi plusieurs propositions.</li>
-            <li><strong>Classement</strong> : remise en ordre d'éléments.</li>
-            <li><strong>Évaluation</strong> : notation (étoiles/score).</li>
-            <li><strong>Légender une image</strong> : placement d'étiquettes sur une image.</li>
-            <li><strong>Nuage de mots</strong> : collecte de mots-clés en direct.</li>
-            <li><strong>Réponse ouverte</strong> : texte libre saisi par le participant, ou réponse mathématique si l'option correspondante est activée.</li>
-            <li><strong>Texte à trous</strong> : réponse à compléter dans des blancs.</li>
-            <li><strong>Vidéo</strong> : question associée à un contenu vidéo.</li>
-        </ul>
+                <section class="help-section" id="creer">
+                    <h2>Créer un questionnaire</h2>
+                    <p>Sur la page <strong>Questionnaires</strong>, cliquez sur <strong>Nouveau</strong>, puis sur <strong>Questionnaire vierge</strong>&nbsp;: l’éditeur s’ouvre.</p>
+                    <ol class="help-steps">
+                        <li>
+                            <strong>Donnez un titre.</strong>
+                            <p>C’est le nom qui apparaît sur la carte de votre questionnaire.</p>
+                        </li>
+                        <li>
+                            <strong>Choisissez les options générales.</strong>
+                            <ul class="help-list">
+                                <li><em>Demander le nom aux participants</em> (activé par défaut)&nbsp;: chaque participant indique son nom ou son prénom avant de répondre. Désactivez cette option pour recueillir des réponses anonymes.</li>
+                                <li><em>Autoriser un rapport personnel en fin de questionnaire</em> (désactivé par défaut)&nbsp;: à la fin, chaque participant peut consulter, puis télécharger en PDF, le récapitulatif de ses réponses justes et fausses.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Ajoutez vos questions.</strong>
+                            <p>Cliquez sur <strong>Ajouter une question</strong>, rédigez l’intitulé, choisissez le type, puis réglez la question avec les pastilles situées sous l’intitulé (voir ci-dessous).</p>
+                        </li>
+                        <li>
+                            <strong>Réorganisez-les.</strong>
+                            <p>Faites glisser la poignée à gauche d’une question, ou utilisez les flèches <em>Monter</em> et <em>Descendre</em>. La corbeille supprime la question.</p>
+                        </li>
+                        <li>
+                            <strong>Lancez la séance.</strong>
+                            <p><strong>Démarrer</strong> lance la session. <strong>Accueil</strong> enregistre votre travail et vous ramène à la liste de vos questionnaires.</p>
+                        </li>
+                    </ol>
 
-        <h2><i class="fa-regular fa-clock" aria-hidden="true"></i> Temps de réponse par question</h2>
-        <p>Chaque question peut avoir une durée de réponse dédiée. Par défaut, la durée proposée est de <strong>30 secondes</strong>.</p>
-        <p>Vous pouvez choisir parmi plusieurs durées (de quelques secondes à plusieurs minutes) directement lors de la création de la question.</p>
-        <p>Une barre de progression sous la question indique le temps restant côté participant et côté présentateur (vue live et résultats).</p>
-        <p>Pour les questions <strong>vidéo YouTube</strong>, le timer est masqué afin de laisser le temps de visionnage.</p>
+                    <h3>Les réglages d’une question</h3>
+                    <dl class="help-defs">
+                        <div><dt><i class="fa-solid fa-shapes" aria-hidden="true"></i>Type</dt><dd>Neuf types sont disponibles, présentés plus bas.</dd></div>
+                        <div><dt><i class="fa-regular fa-clock" aria-hidden="true"></i>Temps de réponse</dt><dd>De 5 secondes à 4 minutes, 30 secondes par défaut. Une barre de progression indique le temps restant, côté participant comme côté présentateur. Les questions vidéo n’ont pas de minuteur.</dd></div>
+                        <div><dt><i class="fa-regular fa-image" aria-hidden="true"></i>Image</dt><dd>Ajoute une image sous l’intitulé (PNG, JPEG, WebP ou GIF), avec un zoom réglable. Disponible pour les questions à choix, les questions ouvertes et les textes à trous.</dd></div>
+                        <div><dt><i class="fa-solid fa-eye" aria-hidden="true"></i>Afficher les réponses</dt><dd>Les réponses des participants s’affichent pendant la question. Désactivez ce réglage pour les garder cachées&nbsp;; vous pouvez aussi les masquer en cours de séance.</dd></div>
+                        <div><dt><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Sondage</dt><dd>Pour les questions à choix&nbsp;: aucune réponse n’est considérée comme correcte. Idéal pour recueillir un avis ou une préférence.</dd></div>
+                    </dl>
+                </section>
 
-        <h2><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i> Diffuser une question en direct</h2>
-        <p>Une fois la session lancée, Audience génère un <strong>code</strong> et un <strong>QR code</strong> à partager avec le public.</p>
-        <p>Les participants répondent via l'URL de réponse. Avant de voir la première question, ils sont invités à saisir le <strong>nom ou prénom</strong> qu'ils souhaitent associer à leurs réponses.</p>
-        <p>Les questions n'apparaissent que lorsque le présentateur clique sur <strong>Résultats live</strong>. Tant qu'aucune question n'est affichée, le participant voit simplement un message d'attente. Vous pouvez ensuite passer à la question suivante.</p>
-        <p>Le nombre de répondants connectés est affiché en temps réel en <strong>bas à gauche</strong> de l'interface.</p>
-        <p>Si le rapport personnel a été autorisé par le créateur, les participants voient, à la fin du questionnaire, un <strong>rapport personnel</strong> qu'ils peuvent consulter puis <strong>télécharger en PDF</strong>.</p>
+                <section class="help-section" id="types">
+                    <h2>Types de questions</h2>
+                    <p>Choisissez le type de chaque question dans son menu de type. Audience en propose neuf.</p>
+                    <div class="help-types">
+                        <article class="help-type">
+                            <span class="help-type-icon"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i></span>
+                            <h3>Choix unique</h3>
+                            <p>Une seule bonne réponse parmi plusieurs propositions. Ajoutez autant d’options que nécessaire et désignez la bonne.</p>
+                        </article>
+                        <article class="help-type">
+                            <span class="help-type-icon"><i class="fa-solid fa-square-check" aria-hidden="true"></i></span>
+                            <h3>Cases à cocher</h3>
+                            <p>Plusieurs bonnes réponses possibles&nbsp;: cochez-les toutes. Le participant peut sélectionner plusieurs propositions.</p>
+                        </article>
+                        <article class="help-type">
+                            <span class="help-type-icon"><i class="fa-solid fa-list-ol" aria-hidden="true"></i></span>
+                            <h3>Classement (ordre)</h3>
+                            <p>Les participants remettent des éléments dans l’ordre. L’ordre de saisie est l’ordre attendu&nbsp;; réorganisez les éléments par glisser-déposer.</p>
+                        </article>
+                        <article class="help-type">
+                            <span class="help-type-icon"><i class="fa-solid fa-map-pin" aria-hidden="true"></i></span>
+                            <h3>Légender une image</h3>
+                            <p>Les participants placent des étiquettes sur une image. Ajoutez l’image, créez les étiquettes, puis sélectionnez-en une et cliquez sur l’image pour la placer.</p>
+                        </article>
+                        <article class="help-type">
+                            <span class="help-type-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+                            <h3>Note (1 à 5 étoiles)</h3>
+                            <p>Les participants notent de 1 à 5 étoiles. Il n’y a pas de bonne réponse&nbsp;: Audience affiche l’évaluation moyenne.</p>
+                        </article>
+                        <article class="help-type">
+                            <span class="help-type-icon"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>
+                            <h3>Question ouverte</h3>
+                            <p>Réponse libre saisie par les participants. Activez <em>Réponse mathématique</em> pour qu’ils répondent avec un clavier mathématique.</p>
+                        </article>
+                        <article class="help-type">
+                            <span class="help-type-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span>
+                            <h3>Nuage de mots</h3>
+                            <p>Collecte de mots-clés en direct&nbsp;: les mots proposés s’affichent en nuage, les plus fréquents ressortent.</p>
+                        </article>
+                        <article class="help-type">
+                            <span class="help-type-icon"><i class="fa-solid fa-i-cursor" aria-hidden="true"></i></span>
+                            <h3>Texte à trous</h3>
+                            <p>Une phrase à compléter. Entourez de crochets chaque mot à trouver, par exemple <code>Paris est la capitale de la [France].</code> Les participants remplissent un champ à chaque trou.</p>
+                        </article>
+                        <article class="help-type">
+                            <span class="help-type-icon"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+                            <h3>Vidéo YouTube</h3>
+                            <p>Une vidéo à regarder ensemble, sans réponse attendue ni minuteur. Vous pouvez ne lire qu’un extrait en indiquant un début et une fin (<code>mm:ss</code> ou secondes).</p>
+                        </article>
+                    </div>
+                </section>
 
-        <h2><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Afficher les résultats</h2>
-        <p>L'onglet <strong>Résultats</strong> permet d'afficher les réponses en temps réel.</p>
-        <p>Selon le type de question, vous pouvez actualiser, afficher la bonne réponse, exporter en CSV et consulter le bilan final.</p>
-        <p>L'export <strong>CSV</strong> du bilan final reprend désormais les <strong>noms/prénoms choisis par les participants</strong>, afin d'identifier plus facilement qui a répondu quoi.</p>
-        <p>Lorsque cette option a été autorisée au moment de la création du questionnaire, chaque participant peut obtenir, <strong>à la fin du questionnaire</strong>, un <strong>rapport personnel</strong> qui récapitule ses propres réponses.</p>
-        <p>Ce rapport personnel distingue les <strong>réponses correctes</strong>, les <strong>réponses incorrectes</strong> et les <strong>réponses qui ne sont pas notées comme justes ou fausses</strong> (par exemple une vidéo, une notation ou un nuage de mots).</p>
-        <p>Quand une question est corrigée automatiquement et que la réponse donnée est fausse, le rapport indique aussi la <strong>réponse attendue</strong>. Le participant peut consulter ce récapitulatif à l'écran puis le <strong>télécharger en PDF</strong>.</p>
+                <section class="help-section" id="formules">
+                    <h2>Mise en forme et formules</h2>
+                    <h3>Mettre en forme le texte</h3>
+                    <p>Dans l’intitulé d’une question, sélectionnez du texte pour faire apparaître la barre de mise en forme&nbsp;: gras, italique, souligné, liste numérotée ou liste à puces. Les raccourcis clavier fonctionnent aussi pendant l’édition&nbsp;: <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>B</kbd> (gras), <kbd>I</kbd> (italique) et <kbd>U</kbd> (souligné).</p>
+                    <h3>Ajouter une formule mathématique</h3>
+                    <p>Le bouton <strong>∑</strong> est disponible dans le champ de question ainsi que dans les champs de réponses possibles. Il ouvre la fenêtre «&nbsp;Insérer une formule&nbsp;», avec un aperçu, puis place la formule à l’endroit du curseur.</p>
+                    <p>Pour une question ouverte, activez <strong>Réponse mathématique</strong>&nbsp;: le participant répond alors avec un clavier mathématique dédié.</p>
+                </section>
 
-        <h2><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Gérer vos questionnaires</h2>
-        <p>Dans <strong>Mes questionnaires</strong>, vous pouvez retrouver vos questionnaires, les <strong>exporter</strong>, les <strong>importer</strong> ou les restaurer depuis la corbeille.</p>
-        <p>L'import fonctionne désormais de deux façons : soit en choisissant un fichier <strong>Markdown (.md)</strong>, soit en <strong>collant directement</strong> le texte Markdown dans la fenêtre d'import.</p>
-        <p>Le format d'import/export est en <strong>Markdown (.md)</strong>. Le contenu commence par un titre <code>#</code>, puis des métadonnées (par ex. <code>- Code:</code>, <code>- Nombre de questions:</code>). Chaque question est ensuite déclarée avec <code>## Question X</code>, suivie de l'énoncé.</p>
-        <p>Pour un QCM, utilisez des choix avec cases Markdown (<code>- [ ]</code> et <code>- [x]</code> pour la bonne réponse). Pour les questions à <strong>Cases à cocher</strong>, ajoutez <code>- Type: cases à cocher</code> puis les options en <code>- [ ]</code> et <code>- [x]</code> (toutes les lignes en <code>[x]</code> sont considérées comme correctes). Pour les autres types, utilisez une ligne <code>- Type:</code> (ex. <code>question ouverte</code>, <code>nuage de mots</code>, <code>classement</code>, <code>texte à trous</code>, <code>vidéo YouTube</code>, <code>notation en étoiles (1 à 5)</code>, <code>légender une image</code>) puis, si nécessaire, le bloc associé (texte à trous, éléments à classer, URL vidéo, étiquettes).</p>
-        <p>Pour une <strong>question ouverte mathématique</strong>, ajoutez après <code>- Type: question ouverte</code> une ligne <code>- Format de réponse: mathématique</code>.</p>
-        <p><strong>Cas particulier « Légender une image » :</strong> l'import/export Markdown gère maintenant le type, l'image, le zoom et les étiquettes (positions incluses).</p>
-        <details class="help-admonition">
-            <summary><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Voir un exemple</summary>
-            <pre><code># L'intelligence artificielle
+                <section class="help-section" id="presenter">
+                    <h2>Présenter en direct</h2>
+                    <ol class="help-steps">
+                        <li>
+                            <strong>Lancez la session.</strong>
+                            <p>Sur la page Questionnaires, cliquez sur <strong>Présenter</strong> sur la carte du questionnaire (ou sur <strong>Démarrer</strong> dans l’éditeur). Audience génère un <strong>code d’accès</strong>, un <strong>QR code</strong> et l’<strong>adresse de réponse</strong> à communiquer.</p>
+                        </li>
+                        <li>
+                            <strong>Invitez le public.</strong>
+                            <p>Les participants scannent le QR code ou ouvrent l’adresse. Ils peuvent aussi saisir le code sur la page de réponse. Si vous avez demandé le nom, ils l’indiquent avant la première question. Tant qu’aucune question n’est affichée, ils voient «&nbsp;La question n’est pas encore affichée. Merci de patienter&nbsp;».</p>
+                        </li>
+                        <li>
+                            <strong>Cliquez sur Live.</strong>
+                            <p>La première question s’affiche chez les participants et l’écran des résultats s’ouvre chez vous.</p>
+                        </li>
+                        <li>
+                            <strong>Avancez question par question.</strong>
+                            <p>Utilisez <strong>Suivante</strong> et <strong>Précédente</strong>. Le minuteur de chaque question s’affiche des deux côtés.</p>
+                        </li>
+                    </ol>
+
+                    <h3>Les commandes de la session</h3>
+                    <dl class="help-defs">
+                        <div><dt><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Live</dt><dd>Ouvre l’écran des résultats et affiche la question aux participants.</dd></div>
+                        <div><dt><i class="fa-solid fa-eye-slash" aria-hidden="true"></i>Masquer les réponses</dt><dd>Masque (ou affiche de nouveau) les réponses des participants à l’écran.</dd></div>
+                        <div><dt><i class="fa-solid fa-pen" aria-hidden="true"></i>Modifier</dt><dd>Retourne à l’éditeur pour corriger le questionnaire.</dd></div>
+                        <div><dt><i class="fa-solid fa-rotate-right" aria-hidden="true"></i>Nouvelle session</dt><dd>Repart de la première question avec le même code, et efface les réponses déjà reçues.</dd></div>
+                    </dl>
+                    <div class="help-callout is-warning">
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <div>
+                            <p><strong>Attention&nbsp;:</strong> <em>Nouvelle session</em> efface les réponses déjà reçues. Exportez d’abord le bilan final si vous souhaitez les conserver.</p>
+                        </div>
+                    </div>
+                    <div class="help-callout">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <div>
+                            <p>Pendant les résultats, un rappel du <strong>QR code et du code</strong> reste affiché en bas à droite de l’écran, pour les retardataires. Le <strong>nombre de participants connectés</strong> s’affiche en bas à gauche.</p>
+                        </div>
+                    </div>
+
+                    <h3>Ce que voient les participants</h3>
+                    <ul class="help-list">
+                        <li>Une page de saisie du code, s’ils n’ont pas scanné le QR code.</li>
+                        <li>Leur nom ou prénom à indiquer, si vous l’avez demandé.</li>
+                        <li>La question et son minuteur. Le bouton <strong>Valider ma réponse</strong> envoie la réponse, confirmée par «&nbsp;Merci pour votre réponse&nbsp;!&nbsp;». Chaque participant ne peut répondre qu’une fois par question.</li>
+                        <li>À la fin, «&nbsp;Questionnaire terminé&nbsp;» et, si vous l’avez autorisé, «&nbsp;Votre rapport personnel&nbsp;», avec un bouton <strong>Exporter en PDF</strong>.</li>
+                    </ul>
+                </section>
+
+                <section class="help-section" id="resultats">
+                    <h2>Résultats et bilan</h2>
+                    <p>L’écran des résultats se met à jour en direct. Selon le type de question, vous pouvez&nbsp;:</p>
+                    <ul class="help-list">
+                        <li>afficher la bonne réponse avec <strong>Afficher la réponse</strong>&nbsp;;</li>
+                        <li>masquer ou afficher les réponses des participants&nbsp;;</li>
+                        <li>agrandir ou réduire le nuage de mots&nbsp;;</li>
+                        <li>passer à la question suivante ou revenir à la précédente&nbsp;;</li>
+                        <li>ouvrir le <strong>Bilan final</strong> après la dernière question, puis l’exporter en <strong>CSV</strong>. Ce fichier reprend les noms ou prénoms choisis par les participants, pour identifier plus facilement qui a répondu quoi.</li>
+                    </ul>
+                    <p><strong>Retour édition</strong> ramène à l’éditeur, et <strong>Accueil</strong> à la liste de vos questionnaires.</p>
+
+                    <h3>Le rapport personnel des participants</h3>
+                    <p>Si vous l’avez autorisé à la création, chaque participant obtient à la fin du questionnaire un récapitulatif de ses propres réponses, qu’il peut consulter à l’écran puis télécharger en PDF.</p>
+                    <p>Ce rapport distingue les réponses correctes, les réponses incorrectes et celles qui ne sont pas notées comme justes ou fausses (par exemple une vidéo, une note ou un nuage de mots). Quand une question corrigée automatiquement a reçu une mauvaise réponse, le rapport indique aussi la réponse attendue.</p>
+                </section>
+
+                <section class="help-section" id="organiser">
+                    <h2>Organiser vos questionnaires</h2>
+                    <p>La page <strong>Questionnaires</strong> présente chaque questionnaire sous forme de carte&nbsp;: titre, nombre de questions, code d’accès, étiquettes et date de dernière modification.</p>
+
+                    <h3>Les actions d’une carte</h3>
+                    <dl class="help-defs">
+                        <div><dt><i class="fa-solid fa-play" aria-hidden="true"></i>Présenter</dt><dd>Lance la session en direct.</dd></div>
+                        <div><dt><i class="fa-solid fa-pen" aria-hidden="true"></i>Crayon</dt><dd>Ouvre le questionnaire dans l’éditeur.</dd></div>
+                        <div><dt><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>Exporter</dt><dd>Télécharge le questionnaire au format Markdown.</dd></div>
+                        <div><dt><i class="fa-solid fa-trash" aria-hidden="true"></i>Corbeille</dt><dd>Place le questionnaire dans la corbeille.</dd></div>
+                        <div><dt><i class="fa-regular fa-star" aria-hidden="true"></i>Étoile</dt><dd>Ajoute aux favoris, qui remontent en tête de page.</dd></div>
+                        <div><dt><i class="fa-solid fa-ellipsis" aria-hidden="true"></i>Menu ⋯</dt><dd>Range la carte dans un dossier, lui donne une couleur et lui ajoute des étiquettes.</dd></div>
+                    </dl>
+
+                    <h3>Retrouver un questionnaire</h3>
+                    <p>La recherche porte sur les titres, les codes, les dossiers et les étiquettes (la touche Échap l’efface). Vous pouvez aussi filtrer par date de modification (aujourd’hui, 7 jours, 30 jours, plus de 30 jours), changer le tri (plus récents, plus anciens, titre de A à Z) ou cliquer sur une étiquette pour ne voir que les questionnaires qui la portent.</p>
+
+                    <h3>Dossiers, couleurs et étiquettes</h3>
+                    <ul class="help-list">
+                        <li><strong>Dossiers.</strong> Choisissez <em>Nouveau dossier</em> dans le menu <strong>Nouveau</strong> (ou dans la section Dossiers), ou glissez une carte sur une autre pour créer un dossier qui les réunit. Glissez ensuite d’autres cartes dans un dossier. Ouvert, un dossier se renomme, change de couleur ou se supprime&nbsp;: les questionnaires qu’il contient ne sont pas supprimés, ils reviennent sur l’accueil. Pour sortir une carte d’un dossier, déposez-la sur le bouton de retour ou utilisez le menu ⋯.</li>
+                        <li><strong>Couleurs.</strong> Sept couleurs sont proposées (indigo, bleu, sarcelle, vert, ambre, rose, ardoise), pour une carte comme pour un dossier. Une carte sans couleur propre prend celle de son dossier.</li>
+                        <li><strong>Étiquettes.</strong> Jusqu’à 12 par questionnaire, de 30 caractères au plus. Elles servent de filtres sur la page d’accueil.</li>
+                    </ul>
+
+                    <h3>La corbeille</h3>
+                    <p>Un questionnaire supprimé est placé dans la <strong>Corbeille</strong>, en bas de la page Questionnaires. Vous pouvez le <strong>restaurer</strong> ou le <strong>supprimer définitivement</strong>. Cette dernière action est irréversible.</p>
+                </section>
+
+                <section class="help-section" id="importer">
+                    <h2>Importer et exporter</h2>
+                    <p>Les questionnaires s’échangent au format <strong>Markdown</strong> (fichier <code>.md</code>)&nbsp;: pratique pour les sauvegarder, les partager, ou les faire rédiger par une IA.</p>
+
+                    <h3>Exporter</h3>
+                    <ul class="help-list">
+                        <li><strong>Exporter</strong>, sur une carte, télécharge ce questionnaire au format Markdown.</li>
+                        <li>Dans <strong>Mon profil</strong>, <em>Exporter mes questionnaires</em> télécharge une archive ZIP contenant un fichier Markdown par questionnaire.</li>
+                    </ul>
+
+                    <h3>Importer</h3>
+                    <p>Cliquez sur <strong>Nouveau</strong>, puis sur <strong>Importer un questionnaire…</strong>&nbsp;: choisissez un fichier <code>.md</code> ou collez directement le texte, puis validez avec <strong>Importer le texte</strong>. Le questionnaire s’ouvre dans l’éditeur&nbsp;: relisez-le, ajustez-le, puis enregistrez-le avec <strong>Accueil</strong> ou lancez-le avec <strong>Démarrer</strong>.</p>
+
+                    <h3>Le format Markdown</h3>
+                    <div class="help-table-wrap">
+                        <table class="help-table">
+                            <thead>
+                                <tr><th scope="col">Ligne</th><th scope="col">Rôle</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code># Titre</code></td><td>Le titre du questionnaire (première ligne).</td></tr>
+                                <tr><td><code>- Rapport participant: activé</code></td><td>Autorise le rapport personnel (<code>désactivé</code> pour l’interdire).</td></tr>
+                                <tr><td><code>- Nom participant: requis</code></td><td>Demande le nom aux participants (<code>optionnel</code> pour des réponses anonymes).</td></tr>
+                                <tr><td><code>## Question 1</code></td><td>Début d’une question&nbsp;; la ligne suivante est l’intitulé.</td></tr>
+                                <tr><td><code>- [ ] Option</code><br><code>- [x] Bonne réponse</code></td><td>Choix de réponse&nbsp;; la bonne réponse est cochée avec <code>[x]</code>. Une seule coche&nbsp;: choix unique.</td></tr>
+                                <tr><td><code>- Type: cases à cocher</code></td><td>Plusieurs bonnes réponses&nbsp;: toutes les lignes <code>[x]</code> sont correctes.</td></tr>
+                                <tr><td><code>- Type: …</code></td><td>Autres types&nbsp;: <code>question ouverte</code>, <code>nuage de mots</code>, <code>classement</code>, <code>texte à trous</code>, <code>vidéo YouTube</code>, <code>notation en étoiles (1 à 5)</code>, <code>légender une image</code>.</td></tr>
+                                <tr><td><code>- Format de réponse: mathématique</code></td><td>Après <code>- Type: question ouverte</code>&nbsp;: réponse avec clavier mathématique.</td></tr>
+                                <tr><td><code>- Texte à trous:</code></td><td>Suivi d’un bloc de code contenant la phrase, avec les mots à trouver entre crochets.</td></tr>
+                                <tr><td><code>- Éléments à classer:</code></td><td>Suivi d’un bloc de code&nbsp;: un élément par ligne, dans l’ordre attendu.</td></tr>
+                                <tr><td><code>- URL vidéo:</code></td><td>Adresse YouTube, avec en option <code>- Début vidéo (s):</code> et <code>- Fin vidéo (s):</code>.</td></tr>
+                                <tr><td><code>- Image:</code></td><td>Pour «&nbsp;Légender une image&nbsp;», avec <code>- Zoom image:</code> et <code>- Étiquettes:</code> (liste JSON, positions incluses).</td></tr>
+                                <tr><td><code>- Réponses des participants: masquées</code></td><td>Garde les réponses cachées pendant cette question.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <details class="help-details" id="helpExampleDetails">
+                        <summary><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Voir un exemple complet</summary>
+                        <div class="help-details-body">
+                            <div class="help-code">
+                                <button type="button" class="help-copy" data-copy-target="helpExample"><i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copier</span></button>
+                                <pre id="helpExample"><code># L'intelligence artificielle
 
 ## Question 1
 
@@ -242,36 +473,288 @@ Dans la régression linéaire utilisée en apprentissage automatique, comment no
 - [ ] \\(x + y\\)
 - [x] \\(\\hat{y} = wx + b\\)
 - [ ] \\(\\int_0^1 x^2\\,dx\\)</code></pre>
-        </details>
-        <p>Une suppression définitive est possible depuis la corbeille.</p>
+                            </div>
+                        </div>
+                    </details>
 
-        <h2><i class="fa-solid fa-user" aria-hidden="true"></i> Compte et accès</h2>
-        <p>Les pages <strong>Connexion</strong>, <strong>Profil</strong> et <strong>Administration</strong> permettent de gérer l'accès à la plateforme.</p>
-        <p>Si vous êtes administrateur, vous pouvez gérer les comptes et les paramètres liés à l'instance.</p>
+                    <div class="help-callout">
+                        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                        <div>
+                            <p><strong>Faites rédiger votre questionnaire par une IA.</strong> Demandez à une IA générative d’écrire un questionnaire au format Markdown d’Audience, puis importez-le en quelques secondes. Le plus simple est de lui fournir l’exemple complet ci-dessus (bouton <em>Copier</em>), afin qu’elle comprenne comment structurer le questionnaire.</p>
+                            <p>Collez ensuite le texte généré dans la fenêtre d’import, ou enregistrez-le dans un fichier <code>.md</code> puis importez-le. Les <a href="#applications">applications Mac et iPad</a> intègrent d’ailleurs cette création assistée par IA.</p>
+                        </div>
+                    </div>
+                </section>
 
-        <h2><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> Mode clair / mode sombre</h2>
-        <p>Le bouton en haut à droite permet de basculer entre les thèmes clair et sombre.</p>
-        <p>Votre préférence est mémorisée automatiquement.</p>
+                <section class="help-section" id="compte">
+                    <h2>Compte et sécurité</h2>
+                    <p>Votre nom, à droite de la barre de navigation, ouvre le menu du compte&nbsp;: <strong>Mon profil</strong>, <strong>Administration</strong> (réservée aux administrateurs) et <strong>Se déconnecter</strong>.</p>
 
-        <h2><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Conseils pratiques</h2>
-        <ul>
-            <li>Préparez votre questionnaire avant la séance pour gagner du temps.</li>
-            <li>Testez une question avant de lancer la session en classe.</li>
-            <li>Exportez régulièrement vos données importantes.</li>
-            <li>Vous pouvez demander à une <strong>IA générative</strong> de rédiger un questionnaire directement au format <strong>Markdown</strong> compatible avec Audience, puis l'importer en quelques secondes.</li>
-        </ul>
-        <p>Le plus simple est de fournir à l'IA <strong>l'exemple complet présenté plus haut dans cette page</strong>, afin qu'elle comprenne immédiatement comment structurer le questionnaire au bon format.</p>
-        <p>Une fois le texte généré, il suffit de le <strong>copier-coller</strong> dans la fenêtre d'import Markdown, ou de l'enregistrer dans un fichier <code>.md</code> puis de l'importer.</p>
+                    <h3>Mon profil</h3>
+                    <ul class="help-list">
+                        <li>Modifier votre nom d’utilisateur et votre adresse e-mail.</li>
+                        <li>Changer votre mot de passe (8 caractères au moins).</li>
+                        <li>Exporter tous vos questionnaires dans une archive ZIP.</li>
+                        <li>Supprimer votre compte. Cette action est définitive&nbsp;: vos questionnaires et leurs réponses sont supprimés, et votre mot de passe est demandé pour confirmer.</li>
+                    </ul>
+
+                    <h3>Mot de passe oublié</h3>
+                    <p>Sur la page de connexion, le lien <strong>Mot de passe oublié</strong> envoie par e-mail un lien de réinitialisation, valable 1 heure.</p>
+
+                    <h3>Administration</h3>
+                    <p>Les administrateurs peuvent créer des comptes, changer le rôle d’un compte (présentateur ou administrateur), le désactiver, le réactiver ou le supprimer. La page affiche aussi l’activité du site et permet de lancer un diagnostic système.</p>
+
+                    <h3>Thème clair ou sombre</h3>
+                    <p>Le bouton en forme de lune (ou de soleil) de la barre de navigation bascule entre les thèmes clair et sombre. Audience mémorise votre choix&nbsp;; sans choix de votre part, elle suit le réglage de votre appareil.</p>
+                </section>
+
+                <section class="help-section" id="applications">
+                    <h2>Applications Mac et iPad</h2>
+                    <div class="help-apps">
+                        <div class="help-apps-copy">
+                            <p>Audience existe aussi en applications natives pour <strong>Mac</strong> (macOS 26 ou ultérieur) et pour <strong>iPad</strong> (iPadOS 26 ou ultérieur, en bêta publique sur TestFlight).</p>
+                            <ul class="help-list">
+                                <li><strong>Une seule bibliothèque.</strong> Avec votre compte, questionnaires, dossiers et étiquettes sont les mêmes sur le site, sur le Mac et sur l’iPad.</li>
+                                <li><strong>Création assistée par IA.</strong> Décrivez le questionnaire voulu, avec ou sans document, photos ou vidéo YouTube&nbsp;: l’assistant de votre choix (ChatGPT, Claude, Gemini ou Groq) le rédige, et vous le relisez avant de l’ajouter.</li>
+                                <li><strong>Salle d’attente.</strong> Le QR code et le code s’affichent en grand&nbsp;; la première question démarre quand vous le décidez.</li>
+                                <li><strong>Synthèse des résultats.</strong> Rédigée par l’assistant de votre choix ou, sur Mac, par une IA locale (Ollama) qui garde tout sur l’ordinateur.</li>
+                                <li><strong>Préparation hors ligne.</strong> Vous pouvez rédiger vos questionnaires sans connexion.</li>
+                            </ul>
+                            <div class="help-actions">
+                                <a class="help-btn" href="app.html">Découvrir les applications<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                <a class="help-btn help-btn-secondary" href="nouveautes.html">Historique des versions</a>
+                            </div>
+                        </div>
+                        <figure class="help-apps-shot">
+                            <picture>
+                                <source srcset="img/app/accueil-sombre.webp" media="(prefers-color-scheme: dark)" data-dark-source>
+                                <img src="img/app/accueil.webp" width="2200" height="1164" loading="lazy" alt="L’accueil de l’app Audience pour Mac : créer avec une IA, questionnaire vierge, importer, bibliothèque et questionnaires récents.">
+                            </picture>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="help-section" id="conseils">
+                    <h2>Conseils pratiques</h2>
+                    <ul class="help-list">
+                        <li>Préparez votre questionnaire avant la séance pour gagner du temps.</li>
+                        <li>Testez une question avant de lancer la session en classe.</li>
+                        <li>Pour un sondage d’opinion, activez <em>Sondage</em>&nbsp;; pour une séance anonyme, désactivez la demande de nom.</li>
+                        <li>Rangez vos questionnaires dans des dossiers et ajoutez-leur des étiquettes dès qu’ils deviennent nombreux.</li>
+                        <li>Exportez régulièrement vos données importantes&nbsp;: le site est fourni «&nbsp;en l’état&nbsp;», comme le précisent les conditions d’utilisation.</li>
+                    </ul>
+                </section>
+
+                <p class="help-empty" id="helpEmpty" role="status" hidden><i class="fa-regular fa-face-frown" aria-hidden="true"></i>Aucune rubrique ne correspond à cette recherche. Essayez un autre mot, ou écrivez-nous.</p>
+
+                <aside class="help-contact">
+                    <div class="help-contact-copy">
+                        <h2>Une question ou un problème&nbsp;?</h2>
+                        <p>Écrivez-nous depuis la page Contact. Pour signaler un bug, indiquez ce que vous faisiez et le navigateur utilisé.</p>
+                    </div>
+                    <a class="help-btn" href="contact.html"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Nous écrire</a>
+                </aside>
+
+                <p class="help-updated">Dernière mise à jour&nbsp;: novembre 2026.</p>
+            </div>
+        </div>
     </main>
 
     <footer class="footer" data-site-footer></footer>
 
-    <script src="site-nav.js?v=20261121v"></script>
-    <script src="site-footer.js?v=20261121b"></script>
-    <script src="theme.js?v=20261122a"></script>
+    <script src="site-nav.js?v=20261128c"></script>
+    <script src="site-footer.js?v=20261128b"></script>
+    <script src="theme.js?v=20261128b"></script>
     <script>
         const yearEl = document.getElementById('current-year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Captures sombres : le <source> suit le système, et ceci les aligne sur le thème choisi sur le site.
+        (function() {
+            const root = document.documentElement;
+            const sources = document.querySelectorAll('source[data-dark-source]');
+            function syncSources() {
+                const media = root.classList.contains('theme-dark') ? 'all'
+                    : root.classList.contains('theme-light') ? 'not all'
+                    : '(prefers-color-scheme: dark)';
+                sources.forEach(function(source) { source.media = media; });
+            }
+            syncSources();
+            new MutationObserver(syncSources).observe(root, { attributes: true, attributeFilter: ['class'] });
+        })();
+
+        // Liens internes : défilement doux (sauf si les animations sont réduites) et adresse mise à jour.
+        // Lien direct (aide.html#types) : arrivée instantanée, puis recalage quand les polices ont décalé la page.
+        (function() {
+            const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+            function targetOf(hash) {
+                try {
+                    return document.getElementById(decodeURIComponent(String(hash).slice(1)));
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            document.addEventListener('click', function(event) {
+                const link = event.target.closest('a[href^="#"]');
+                if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                const target = targetOf(link.getAttribute('href'));
+                if (!target) return;
+                event.preventDefault();
+                target.scrollIntoView({ behavior: reduce && reduce.matches ? 'auto' : 'smooth', block: 'start' });
+                history.replaceState(null, '', '#' + target.id);
+            });
+
+            const initial = location.hash ? targetOf(location.hash) : null;
+            if (initial) {
+                let moved = false;
+                ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function(name) {
+                    window.addEventListener(name, function() { moved = true; }, { once: true, passive: true });
+                });
+                const realign = function() {
+                    if (!moved) initial.scrollIntoView({ block: 'start' });
+                };
+                window.addEventListener('load', function() { window.setTimeout(realign, 60); });
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(function() { window.setTimeout(realign, 60); });
+                }
+            }
+        })();
+
+        // Recherche dans l'aide : masque les rubriques qui ne contiennent pas tous les mots saisis.
+        (function() {
+            const input = document.getElementById('helpSearch');
+            const quick = document.getElementById('helpQuick');
+            const empty = document.getElementById('helpEmpty');
+            const sections = Array.from(document.querySelectorAll('.help-section'));
+            const links = new Map(Array.from(document.querySelectorAll('.help-toc a')).map(function(link) {
+                return [link.getAttribute('href').slice(1), link];
+            }));
+            const details = Array.from(document.querySelectorAll('.help-details'));
+            if (!input) return;
+
+            function normalize(value) {
+                return String(value || '')
+                    .toLowerCase()
+                    .replace(/[’‘]/g, "'")
+                    .replace(/ /g, ' ')
+                    .normalize('NFD')
+                    .replace(/[̀-ͯ]/g, '');
+            }
+
+            const indexed = sections.map(function(section) {
+                return { section: section, text: normalize(section.textContent) };
+            });
+            const detailsIndexed = details.map(function(element) {
+                return { element: element, text: normalize(element.textContent) };
+            });
+            let wasSearching = false;
+
+            function applyFilter() {
+                const words = normalize(input.value).split(/\s+/).filter(Boolean);
+                const searching = words.length > 0;
+                let visible = 0;
+                indexed.forEach(function(entry) {
+                    const match = !searching || words.every(function(word) { return entry.text.includes(word); });
+                    entry.section.hidden = !match;
+                    const link = links.get(entry.section.id);
+                    if (link) link.parentElement.hidden = !match;
+                    if (match) visible += 1;
+                });
+                // Un exemple replié qui contient la recherche s'ouvre ; il se referme quand la recherche s'efface.
+                detailsIndexed.forEach(function(entry) {
+                    if (searching) {
+                        entry.element.open = words.every(function(word) { return entry.text.includes(word); });
+                    } else if (wasSearching) {
+                        entry.element.open = false;
+                    }
+                });
+                if (quick) quick.hidden = searching;
+                if (empty) empty.hidden = visible > 0;
+                wasSearching = searching;
+            }
+
+            input.addEventListener('input', applyFilter);
+            input.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && input.value) {
+                    input.value = '';
+                    applyFilter();
+                }
+            });
+        })();
+
+        // Sommaire : met en évidence la rubrique en cours de lecture.
+        (function() {
+            const sections = Array.from(document.querySelectorAll('.help-section'));
+            const links = new Map(Array.from(document.querySelectorAll('.help-toc a')).map(function(link) {
+                return [link.getAttribute('href').slice(1), link];
+            }));
+            if (sections.length === 0 || links.size === 0) return;
+            let ticking = false;
+
+            function update() {
+                ticking = false;
+                let current = null;
+                sections.forEach(function(section) {
+                    if (section.hidden) return;
+                    if (section.getBoundingClientRect().top <= 140) current = section;
+                });
+                if (!current) current = sections.find(function(section) { return !section.hidden; }) || null;
+                links.forEach(function(link, id) {
+                    if (current && id === current.id) {
+                        link.setAttribute('aria-current', 'true');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+            }
+
+            function schedule() {
+                if (ticking) return;
+                ticking = true;
+                window.requestAnimationFrame(update);
+            }
+
+            window.addEventListener('scroll', schedule, { passive: true });
+            window.addEventListener('resize', schedule);
+            document.getElementById('helpSearch')?.addEventListener('input', schedule);
+            update();
+        })();
+
+        // Bouton « Copier » de l'exemple Markdown.
+        document.querySelectorAll('[data-copy-target]').forEach(function(button) {
+            const label = button.querySelector('span');
+            const original = label ? label.textContent : '';
+            button.addEventListener('click', async function() {
+                const target = document.getElementById(button.dataset.copyTarget);
+                if (!target) return;
+                const text = target.innerText;
+                let copied = false;
+                try {
+                    await navigator.clipboard.writeText(text);
+                    copied = true;
+                } catch (_) {
+                    try {
+                        const range = document.createRange();
+                        range.selectNodeContents(target);
+                        const selection = window.getSelection();
+                        selection.removeAllRanges();
+                        selection.addRange(range);
+                        copied = document.execCommand('copy');
+                        selection.removeAllRanges();
+                    } catch (_) {
+                        copied = false;
+                    }
+                }
+                button.classList.toggle('is-copied', copied);
+                if (label) label.textContent = copied ? 'Copié' : 'Copie impossible';
+                window.setTimeout(function() {
+                    button.classList.remove('is-copied');
+                    if (label) label.textContent = original;
+                }, 1800);
+            });
+        });
     </script>
 </body>
 </html>

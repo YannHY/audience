@@ -179,91 +179,101 @@ $_SESSION['user']['email'] = (string)$me['email'];
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="styles.css?v=20261121y">
+    <link rel="stylesheet" href="styles.css?v=20261128q">
 </head>
 <body class="page-profile">
 <div id="accountBar" class="account-bar"></div>
 <div class="wrap">
-    <div class="top">
-        <div class="page-top-brand">
-            <div class="page-brand-line">
-                <a href="index.html" aria-label="Retour à l'accueil Audience">
-                    <img src="img/logo/logo.png" alt="Logo Audience" class="page-brand-logo">
-                </a>
-                <h1 class="page-title">Audience</h1>
-            </div>
-            <p class="page-site-tagline">Créez vos questions et affichez les réponses en direct</p>
+    <header class="page-header">
+        <div class="page-heading">
+            <h1>Mon profil</h1>
+            <p class="page-sub"><?= htmlspecialchars((string)$me['email'], ENT_QUOTES, 'UTF-8') ?> · <?= (string)$me['role'] === 'admin' ? 'Administrateur' : 'Présentateur' ?></p>
         </div>
-    </div>
+    </header>
 
     <?php if ($msgOk !== ''): ?><p class="msg-ok"><?= htmlspecialchars($msgOk, ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
     <?php if ($msgErr !== ''): ?><p class="msg-err"><?= htmlspecialchars($msgErr, ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
 
-    <div class="card">
-        <h2><i class="fa-solid fa-user" aria-hidden="true"></i>Informations du compte</h2>
-        <form method="post">
-            <input type="hidden" name="action" value="identity">
-            <div class="row">
-                <div>
-                    <label for="username">Nom d'utilisateur</label>
-                    <input id="username" name="username" type="text" value="<?= htmlspecialchars((string)$me['username'], ENT_QUOTES, 'UTF-8') ?>" required>
+    <section class="page-section">
+        <h2 class="page-section-title"><i class="fa-solid fa-user" aria-hidden="true"></i>Informations du compte</h2>
+        <div class="card">
+            <form method="post">
+                <input type="hidden" name="action" value="identity">
+                <div class="row">
+                    <div>
+                        <label for="username">Nom d'utilisateur</label>
+                        <input id="username" name="username" type="text" value="<?= htmlspecialchars((string)$me['username'], ENT_QUOTES, 'UTF-8') ?>" required>
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" value="<?= htmlspecialchars((string)$me['email'], ENT_QUOTES, 'UTF-8') ?>" required>
+                    </div>
                 </div>
-                <div>
-                    <label for="email">Email</label>
-                    <input id="email" name="email" type="email" value="<?= htmlspecialchars((string)$me['email'], ENT_QUOTES, 'UTF-8') ?>" required>
+                <div class="form-actions">
+                    <button type="submit">Enregistrer</button>
                 </div>
-            </div>
-            <div class="form-actions">
-                <button type="submit">Enregistrer</button>
-            </div>
-        </form>
-    </div>
+            </form>
+        </div>
+    </section>
 
-    <div class="card">
-        <h2><i class="fa-solid fa-key" aria-hidden="true"></i>Changer le mot de passe</h2>
-        <form method="post">
-            <input type="hidden" name="action" value="password">
-            <label for="current_password">Mot de passe actuel</label>
-            <input id="current_password" name="current_password" type="password" required>
-            <label for="new_password">Nouveau mot de passe</label>
-            <input id="new_password" name="new_password" type="password" minlength="8" required>
-            <label for="confirm_password">Confirmer le nouveau mot de passe</label>
-            <input id="confirm_password" name="confirm_password" type="password" minlength="8" required>
-            <div class="form-actions">
-                <button type="submit">Mettre à jour le mot de passe</button>
-            </div>
-        </form>
-    </div>
+    <section class="page-section">
+        <h2 class="page-section-title"><i class="fa-solid fa-key" aria-hidden="true"></i>Changer le mot de passe</h2>
+        <div class="card">
+            <form method="post">
+                <input type="hidden" name="action" value="password">
+                <label for="current_password">Mot de passe actuel</label>
+                <input id="current_password" name="current_password" type="password" required>
+                <div class="row">
+                    <div>
+                        <label for="new_password">Nouveau mot de passe</label>
+                        <input id="new_password" name="new_password" type="password" minlength="8" required>
+                    </div>
+                    <div>
+                        <label for="confirm_password">Confirmer le nouveau mot de passe</label>
+                        <input id="confirm_password" name="confirm_password" type="password" minlength="8" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Mettre à jour le mot de passe</button>
+                </div>
+            </form>
+        </div>
+    </section>
 
-    <div class="card export-zone">
-        <h2><i class="fa-solid fa-file-zipper" aria-hidden="true"></i>Exporter mes questionnaires</h2>
-        <p class="export-text">Téléchargez une archive ZIP contenant un fichier Markdown par questionnaire</p>
-        <form method="post" action="export_quizzes.php">
-            <div class="form-actions">
-                <button type="submit" class="export-btn"><i class="fa-solid fa-download" aria-hidden="true"></i>Exporter</button>
-            </div>
-        </form>
-    </div>
+    <section class="page-section">
+        <h2 class="page-section-title"><i class="fa-solid fa-file-zipper" aria-hidden="true"></i>Exporter mes questionnaires</h2>
+        <div class="card export-zone">
+            <p class="export-text">Téléchargez une archive ZIP contenant un fichier Markdown par questionnaire</p>
+            <form method="post" action="export_quizzes.php">
+                <div class="form-actions">
+                    <button type="submit" class="export-btn"><i class="fa-solid fa-download" aria-hidden="true"></i>Exporter</button>
+                </div>
+            </form>
+        </div>
+    </section>
 
-    <div class="card danger-zone">
-        <h2 class="danger-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>Supprimer mon compte</h2>
-        <p class="danger-text">Cette action est définitive. Toutes vos sessions et réponses associées seront supprimées.</p>
-        <form method="post" id="deleteAccountForm">
-            <input type="hidden" name="action" value="delete_account">
-            <label for="delete_current_password">Mot de passe actuel</label>
-            <input id="delete_current_password" name="delete_current_password" type="password" required>
-            <div class="form-actions">
-                <button type="submit" class="danger-btn"><i class="fa-solid fa-trash-can" aria-hidden="true"></i>Supprimer mon compte</button>
-            </div>
-        </form>
-    </div>
+    <section class="page-section">
+        <h2 class="page-section-title danger-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>Supprimer mon compte</h2>
+        <div class="card danger-zone">
+            <p class="danger-text">Cette action est définitive. Toutes vos sessions et réponses associées seront supprimées.</p>
+            <form method="post" id="deleteAccountForm">
+                <input type="hidden" name="action" value="delete_account">
+                <label for="delete_current_password">Mot de passe actuel</label>
+                <input id="delete_current_password" name="delete_current_password" type="password" required>
+                <div class="form-actions">
+                    <button type="submit" class="danger-btn"><i class="fa-solid fa-trash-can" aria-hidden="true"></i>Supprimer mon compte</button>
+                </div>
+            </form>
+        </div>
+    </section>
 
     <footer class="footer" data-animate="fade-up" data-delay="700" data-site-footer></footer>
 </div>
-<script src="site-nav.js?v=20261121v"></script>
-<script src="site-footer.js?v=20261121b"></script>
-<script src="theme.js?v=20261122a"></script>
+<script src="site-nav.js?v=20261128c"></script>
+<script src="site-footer.js?v=20261128b"></script>
+<script src="theme.js?v=20261128b"></script>
 <script src="client-common.js?v=20261121s"></script>
 <script>
     const deleteAccountForm = document.getElementById('deleteAccountForm');

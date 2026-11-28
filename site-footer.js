@@ -11,8 +11,6 @@
 
     const LINKS = [
         { href: 'conditions-utilisation.html', label: "Conditions d'utilisation" },
-        { href: 'aide.html', label: 'Aide' },
-        { href: 'app.html', label: 'Applications' },
         { href: 'https://github.com/YannHY/audience', label: 'Code source', external: true },
         { href: 'contact.html', label: 'Contact' }
     ];

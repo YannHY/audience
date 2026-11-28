@@ -113,16 +113,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="styles.css?v=20261121y">
+    <link rel="stylesheet" href="styles.css?v=20261128q">
 </head>
 <body class="page-login">
     <div id="accountBar" class="account-bar"></div>
     <div class="wrap">
-        <div class="hero">
-            <h1 class="title">Audience</h1>
-            <p class="subtitle">Choisir un nouveau mot de passe</p>
-        </div>
         <div class="card">
             <div class="form-pane">
                 <h2>Réinitialisation</h2>
@@ -150,10 +147,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="hint"><a href="login.php">Retour à la connexion</a></div>
             </div>
         </div>
+        <footer class="footer" data-site-footer></footer>
     </div>
-    <footer class="footer" data-site-footer></footer>
-    <script src="site-nav.js?v=20261121v"></script>
-    <script src="site-footer.js?v=20261121b"></script>
-    <script src="theme.js?v=20261122a"></script>
+    <script src="site-nav.js?v=20261128c"></script>
+    <script src="site-footer.js?v=20261128b"></script>
+    <script src="theme.js?v=20261128b"></script>
 </body>
 </html>

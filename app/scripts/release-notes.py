@@ -84,6 +84,11 @@ THEME = ("try{const t=localStorage.getItem('audience-theme');"
          "else if(t==='light')document.documentElement.classList.add('theme-light');}catch(_){}")
 
 
+def nbsp(text):
+    """Espace insécable dans les guillemets français : « texte » ne se coupe jamais après « ni avant »."""
+    return text.replace('« ', '«&nbsp;').replace(' »', '&nbsp;»')
+
+
 def french_date(value):
     day = date.fromisoformat(value)
     return f'{"1er" if day.day == 1 else day.day} {MONTHS[day.month - 1]} {day.year}'
@@ -93,7 +98,7 @@ def section(entry, current):
     when = (f'<time datetime="{escape(entry["date"])}">{french_date(entry["date"])}</time>'
             if entry.get('date') else '')
     pill = '<span class="pill">Cette version</span>' if current else ''
-    items = ''.join(f'\n      <li>{escape(note)}</li>' for note in entry['notes'])
+    items = ''.join(f'\n      <li>{nbsp(escape(note))}</li>' for note in entry['notes'])
     return (f'  <section>\n    <div class="head"><h2>Audience {escape(entry["version"])}</h2>{when}{pill}</div>\n'
             f'    <ul>{items}\n    </ul>\n  </section>\n')
 
@@ -134,7 +139,7 @@ def site_release(entry, latest):
     pill = '<span class="nv-pill">Dernière version</span>' if latest else ''
     count = len(entry['notes'])
     label = f'{count} nouveauté{"s" if count > 1 else ""}'
-    items = ''.join(f'\n                            <li>{escape(note)}</li>' for note in entry['notes'])
+    items = ''.join(f'\n                            <li>{nbsp(escape(note))}</li>' for note in entry['notes'])
     return f'''                <article class="nv-release{' is-latest' if latest else ''} mac-reveal">
                     <header class="nv-meta">
                         <p class="nv-app">Audience</p>
@@ -230,7 +235,7 @@ def site_page(history):
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="styles.css?v=20261121y">
+    <link rel="stylesheet" href="styles.css?v=20261128q">
     <link rel="stylesheet" href="app.css?v={SITE_CSS_VERSION}">
     <style>
 {HISTORY_STYLE}
@@ -271,9 +276,9 @@ def site_page(history):
 
     <footer class="footer" data-site-footer></footer>
 
-    <script src="site-nav.js?v=20261121v"></script>
-    <script src="site-footer.js?v=20261121b"></script>
-    <script src="theme.js?v=20261122a"></script>
+    <script src="site-nav.js?v=20261128c"></script>
+    <script src="site-footer.js?v=20261128b"></script>
+    <script src="theme.js?v=20261128b"></script>
     <script>
         (function() {{
             const root = document.documentElement;
@@ -308,7 +313,7 @@ def site_page(history):
 '''
 
 
-SITE_CSS_VERSION = '20261122a'
+SITE_CSS_VERSION = '20261128b'
 # Public TestFlight invitation for the iPad beta.
 TESTFLIGHT_URL = 'https://testflight.apple.com/join/rAP2gxnz'
 

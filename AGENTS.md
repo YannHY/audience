@@ -10,6 +10,12 @@ Les images de `img/app/` peuvent être partagées entre plusieurs pages : `img/a
 
 `nouveautes.html` et les notes Sparkle sont produits par `app/scripts/release-notes.py`, lancé par `publish-update.sh`, à partir de `app/Resources/ReleaseNotes.json` : ne pas les modifier à la main, mais modifier le script puis le relancer (`release-notes.py ../mac --max-build <build> --site ../nouveautes.html`, depuis `app/`).
 
+## Page d’aide
+
+`aide.html` est une aide, pas une annonce marketing : des titres sobres (texte simple, sans dégradé, sans grand titre d’accroche, sans badge ni étiquette promotionnelle) et des phrases courtes et factuelles. Le style « vitrine » est réservé à la page des applications, `app.html`.
+
+Son contenu suit le site : quand une fonction, le nom d’un bouton ou le format Markdown change, mettre à jour la rubrique concernée et la ligne « Dernière mise à jour ».
+
 ## Icône des apps
 
 `app/Resources/AppIcon.icon` (Icon Composer) est commune au Mac et à l’iPad. `app/Resources/AppIcon.md` la décrit, et `app/scripts/generate-icon.py` la régénère.
