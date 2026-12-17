@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.3.8",
+    "build": 15,
+    "date": "2026-12-17",
+    "notes": [
+      "Aide IA dans l’éditeur : le bouton « Aide IA » d’une question, et la baguette à côté de l’énoncé, d’une réponse, du texte à trous ou d’une étiquette, font écrire ou améliorer la question entière ou ce seul champ par l’assistant connecté. Quatre actions : Générer, Reformuler, Raccourcir et Préciser. La proposition s’affiche avant de remplacer le texte, et le format de la question ne change pas.",
+      "Le titre du questionnaire n’est plus répété au-dessus de chaque question : il est demandé à la création d’un questionnaire vierge, puis se change avec « Renommer… » (menu contextuel et menu Actions) ou dans l’inspecteur.",
+      "Le menu contextuel et le menu Actions proposent un sous-menu « Étiquettes », aussi pour plusieurs questionnaires à la fois.",
+      "Le bouton « Présenter » de la barre d’outils n’affiche plus que son icône.",
+      "Sur iPad, une question se supprime aussi avec le bouton « Supprimer la question », sous la question, ou d’un balayage dans la liste. Les onglets Éditeur, Résultats et Statistiques sont mieux équilibrés, et l’ouverture des réglages du questionnaire ne ferme plus l’app."
+    ]
+  },
+  {
     "version": "1.3.7",
     "build": 14,
     "date": "2026-11-28",
