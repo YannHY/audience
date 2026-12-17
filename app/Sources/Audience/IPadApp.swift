@@ -7,6 +7,12 @@ struct AudienceIPadApp: App {
     @State private var localAI = LocalAIStore()
     @AppStorage("appearance") private var appearance = "system"
 
+    init() {
+        // Éditeur, Résultats, Statistiques: segments of equal width left the longest name against the
+        // edge of the control. Sized by their name, every segment keeps the same margin.
+        UISegmentedControl.appearance().apportionsSegmentWidthsByContent = true
+    }
+
     var body: some Scene {
         WindowGroup {
             IPadLibraryView(store: store)
@@ -33,7 +39,6 @@ struct IPadLibraryView: View {
     @State private var purgeCodes: Set<String> = []
     @State private var tagCodes: Set<String> = []
     @State private var tagName = ""
-    @State private var detailWidth: CGFloat = 0
 
     private var selection: Binding<String?> {
         Binding(get: { store.selection.first }, set: { store.selection = $0.map { [$0] } ?? [] })
@@ -56,7 +61,7 @@ struct IPadLibraryView: View {
         .sheet(isPresented: $assistant) { QuizCreationView(store: store) { assistant = false; openEditor() } }
         .sheet(isPresented: $showSettings) { IPadSettingsView(store: store) }
         .sheet(isPresented: Binding(get: { !showSettings && !assistant && store.importing }, set: { if !$0 && !showSettings { store.importing = false } })) { ImportSheet(store: store) }
-        .modifier(AudienceDialogs(store: store, active: !showSettings && !assistant && presentation == nil && !showInspector && tagCodes.isEmpty && !store.importing))
+        .modifier(AudienceDialogs(store: store, active: !showSettings && !assistant && presentation == nil && !showInspector && tagCodes.isEmpty && store.renamingQuiz == nil && !store.importing))
         .overlay(alignment: .bottom) {
             if let notice = store.notice {
                 Text(notice).font(.callout).padding(14)
@@ -114,6 +119,7 @@ struct IPadLibraryView: View {
             Button("Ajouter") { store.addTag(tagName, to: tagCodes); tagCodes = [] }
             Button("Annuler", role: .cancel) { tagCodes = [] }
         }
+        .modifier(QuizRenameAlert(store: store))
         .onChange(of: store.selection) { foldColumns() }
     }
 
@@ -186,7 +192,6 @@ struct IPadLibraryView: View {
                     }
                 }
             }
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { detailWidth = $0 }
             .navigationTitle(quiz.title.isEmpty ? "Sans titre" : quiz.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -195,22 +200,18 @@ struct IPadLibraryView: View {
                     // The title is already the first field of the editor: the bar shows the three views instead.
                     ToolbarItem(placement: .principal) {
                         Picker("Affichage", selection: $mode) {
-                            Text("Éditeur").tag(0)
-                            Text("Résultats").tag(1)
-                            Text("Statistiques").tag(2)
+                            // A segment sized by its name has no margin of its own: an en space on each side
+                            // gives the three the same room (VoiceOver reads only the name).
+                            ForEach(Array(["Éditeur", "Résultats", "Statistiques"].enumerated()), id: \.offset) { index, name in
+                                Text("\u{2002}\(name)\u{2002}").accessibilityLabel(name).tag(index)
+                            }
                         }
                         .pickerStyle(.segmented).fixedSize()
                     }
-                    // The app's main action: tinted, with its name, apart from the secondary menu.
+                    // The app's main action: tinted, apart from the secondary menu; its icon alone.
                     ToolbarItem(placement: .primaryAction) {
-                        // A plain HStack: the toolbar would otherwise reduce a Label to its icon.
                         Button { present(quiz) } label: {
-                            HStack(spacing: 6) {
-                                Image(systemName: "play.fill")
-                                // The name only when the bar has room for it beside the three views.
-                                if detailWidth >= 720 { Text("Présenter") }
-                            }
-                            .fontWeight(.semibold).foregroundStyle(.white)
+                            Image(systemName: "play.fill").fontWeight(.semibold).foregroundStyle(.white)
                         }
                         .buttonStyle(.glassProminent)
                         .accessibilityLabel("Présenter")

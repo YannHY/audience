@@ -11,6 +11,19 @@ struct QuizInspector: View {
 
     var body: some View {
         Form {
+            // The editor shows only the questions: the title is changed here, or with Renommer….
+            Section("Titre") {
+                HStack {
+                    TextField("Titre", text: Binding(get: { quiz.title }, set: { value in store.update(code) { $0.title = value } }),
+                              prompt: Text("Titre du questionnaire"))
+                        .labelsHidden()
+                    QuestionAIButton(field: .title, number: 0, question: .constant(Question()),
+                                     title: Binding(get: { quiz.title }, set: { value in store.update(code) { $0.title = value } })) {
+                        quiz.questions.map { RichText.plainText($0["question"].string) }.filter { !$0.isEmpty }
+                    }
+                }
+                .disabled(store.readOnly || store.liveCode == code)
+            }
             Section("Rangement") {
                 Picker("Dossier", selection: Binding(get: { store.folder(of: quiz)?.id }, set: { store.move([code], to: $0) })) {
                     Text("Aucun").tag(String?.none)
@@ -100,7 +113,9 @@ struct ColorSwatches: View {
     var inherited: QuizColor?
     var body: some View {
         #if os(iOS)
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 44))], spacing: 8) {
+        // Not an adaptive LazyVGrid: its height follows its width, and in the Form of the iPad sheet
+        // that loop crashed UIKit while the sheet was being laid out.
+        FlowLayout(spacing: 8) {
             swatch(nil)
             ForEach(QuizColor.allCases) { swatch($0) }
         }

@@ -61,26 +61,7 @@ struct AISynthesisSection: View {
         .onChange(of: statistics) { cancel() }
         .onChange(of: quiz) { cancel() }
         .onDisappear { cancel() }
-        .sheet(isPresented: $managing) {
-            #if os(macOS)
-            VStack(spacing: 0) {
-                HStack {
-                    Text("Assistants IA").font(.title2.bold())
-                    Spacer()
-                    Button("Terminé") { managing = false }.keyboardShortcut(.cancelAction)
-                }.padding(20)
-                AIAssistantsMacView()
-            }.frame(width: 640, height: 640)
-            #else
-            NavigationStack {
-                Form { AIAssistantsSection() }
-                    .navigationTitle("Assistants IA")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar { ToolbarItem(placement: .confirmationAction) { DoneButton { managing = false } } }
-            }
-            .presentationSizing(.form)
-            #endif
-        }
+        .sheet(isPresented: $managing) { AIAssistantsSheet(isPresented: $managing) }
     }
 
     // MARK: Pieces

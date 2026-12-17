@@ -9,6 +9,10 @@ struct QuizEditor: View {
     let code: String
     @State private var selected: Int? = Self.initialQuestion
     @State private var deleteIndex: Int?
+    #if os(iOS)
+    /// Asked from the button under the open question, whatever the width of the editor.
+    @State private var confirmDeleteCurrent = false
+    #endif
     @State private var showQuestions = false
     #if os(iOS)
     @State private var questionEditMode = EditMode.inactive
@@ -35,6 +39,14 @@ struct QuizEditor: View {
                 set: { value in store.update(code) { q in var questions = q.questions; if questions.indices.contains(index) { questions[index] = value; q.questions = questions } } })
     }
     private var locked: Bool { store.liveCode == code || store.readOnly }
+    private var title: Binding<String> {
+        Binding(get: { quiz.title }, set: { value in store.update(code) { $0.title = value } })
+    }
+    /// The statements the assistant sees besides the question it writes, so that it neither repeats them nor changes level.
+    private func otherStatements(except excluded: Int?) -> [String] {
+        quiz.questions.enumerated().filter { $0.offset != excluded }
+            .map { RichText.plainText($0.element["question"].string) }.filter { !$0.isEmpty }
+    }
 
     var body: some View {
         #if os(iOS)
@@ -165,15 +177,23 @@ struct QuizEditor: View {
     }
 
     private var editorForm: some View {
+        // The title is not repeated above each question: it is changed in the questionnaire's settings or with Renommer….
         Form {
-            Section {
-                TextField("Titre", text: Binding(get: { quiz.title }, set: { value in store.update(code) { $0.title = value } }),
-                          prompt: Text("Titre du questionnaire"))
-                    .font(.title3.weight(.semibold))
-                    .labelsHidden()
-            }
             if let index {
-                QuestionEditor(question: question(at: index), number: index + 1)
+                QuestionEditor(question: question(at: index), number: index + 1, title: title) { otherStatements(except: index) }
+                #if os(iOS)
+                // The list's long press and swipe are hidden when it is folded into the numbered strip:
+                // the open question can always be deleted from here.
+                Section {
+                    // The icon is coloured by hand: the Form row would tint it with the accent.
+                    Button(role: .destructive) { confirmDeleteCurrent = true } label: {
+                        Label { Text("Supprimer la question") } icon: { Image(systemName: "trash").foregroundStyle(.red) }
+                    }
+                        .confirmationDialog("Supprimer la question \(index + 1) ?", isPresented: $confirmDeleteCurrent, titleVisibility: .visible) {
+                            Button("Supprimer", role: .destructive) { remove(index) }
+                        } message: { Text("Les réponses déjà recueillies pour cette question resteront sur le site.") }
+                }
+                #endif
             } else {
                 Section { noQuestionState }
             }
@@ -240,6 +260,12 @@ struct QuizEditor: View {
                     Divider()
                     Button("Supprimer…", systemImage: "trash", role: .destructive) { deleteIndex = i }
                 }
+                #if os(iOS)
+                // Not a destructive role: the row would slide away before the confirmation.
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                    Button("Supprimer", systemImage: "trash") { deleteIndex = i }.tint(.red)
+                }
+                #endif
             }
             .onMove { source, destination in
                 guard !locked else { return }
@@ -247,6 +273,10 @@ struct QuizEditor: View {
                 store.update(code) { q in var questions = q.questions; questions.move(fromOffsets: source, toOffset: destination); q.questions = questions }
                 if let moved, source.count == 1 { selected = moved < destination ? destination - 1 : destination }
             }
+            #if os(iOS)
+            // The red button of Modifier, in Organiser les questions: confirmed like the other ways.
+            .onDelete { offsets in if !locked, let i = offsets.first { deleteIndex = i } }
+            #endif
         }
         #if os(iOS)
         .listStyle(.plain)
@@ -266,10 +296,10 @@ struct QuizEditor: View {
             .disabled(locked)
         }
         #if os(iOS)
-        .confirmationDialog("Supprimer cette question ?", isPresented: Binding(
+        .confirmationDialog("Supprimer la question \((deleteIndex ?? 0) + 1) ?", isPresented: Binding(
             get: { deleteIndex != nil }, set: { if !$0 { deleteIndex = nil } }), titleVisibility: .visible) {
                 Button("Supprimer", role: .destructive) { if let deleteIndex { remove(deleteIndex) }; deleteIndex = nil }
-            }
+            } message: { Text("Les réponses déjà recueillies pour cette question resteront sur le site.") }
         #endif
     }
 
@@ -311,6 +341,9 @@ struct QuizEditor: View {
 struct QuestionEditor: View {
     @Binding var question: Question
     var number = 1
+    /// The questionnaire's title and the other statements, for the help of an assistant.
+    var title: Binding<String> = .constant("")
+    var otherStatements: () -> [String] = { [] }
     @State private var imageError: String?
     @State private var imageTargeted = false
     @State private var choosingImage = false
@@ -319,7 +352,7 @@ struct QuestionEditor: View {
     @State private var statement = ""
     private static let timeLimits = [5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240]
     var body: some View {
-        Section("Question \(number)") {
+        Section {
             Picker("Format", selection: $question.kind) {
                 ForEach(QuestionKind.allCases) { Label($0.title, systemImage: $0.symbol).tag($0) }
             } currentValueLabel: {
@@ -332,17 +365,20 @@ struct QuestionEditor: View {
                 #endif
             }
             // The site stores the statement as HTML (<em>, l&#39;origine): it is edited as Markdown.
-            TextField("Énoncé", text: $statement, prompt: Text("Énoncé de la question"), axis: .vertical)
-                .lineLimit(3...8).labelsHidden()
-                .onAppear(perform: loadStatement)
-                .onChange(of: question["question"].string) { loadStatement() }
-                .onChange(of: statement) {
-                    // Showing a question must not modify it: only a different text is saved.
-                    let stored = question["question"].string
-                    if statement != RichText.markdown(fromHTML: stored) {
-                        question["question"] = .string(RichText.html(fromMarkdown: statement))
+            HStack(alignment: .firstTextBaseline) {
+                TextField("Énoncé", text: $statement, prompt: Text("Énoncé de la question"), axis: .vertical)
+                    .lineLimit(3...8).labelsHidden()
+                    .onAppear(perform: loadStatement)
+                    .onChange(of: question["question"].string) { loadStatement() }
+                    .onChange(of: statement) {
+                        // Showing a question must not modify it: only a different text is saved.
+                        let stored = question["question"].string
+                        if statement != RichText.markdown(fromHTML: stored) {
+                            question["question"] = .string(RichText.html(fromMarkdown: statement))
+                        }
                     }
-                }
+                aiButton(.statement)
+            }
             if RichText.isFormatted(question["question"].string) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Aperçu").font(.caption).foregroundStyle(.secondary)
@@ -355,6 +391,12 @@ struct QuestionEditor: View {
             #endif
             if let message = question.validationMessage {
                 Label(message, systemImage: "info.circle").font(.caption).foregroundStyle(.secondary)
+            }
+        } header: {
+            HStack {
+                Text("Question \(number)")
+                Spacer()
+                aiButton(.question).textCase(nil)
             }
         }
         if question.kind.hasAnswers {
@@ -384,6 +426,7 @@ struct QuestionEditor: View {
                                     .accessibilityLabel("Aperçu : \(RichText.answerPlainText(question.answers[i]))")
                             }
                         }
+                        aiButton(.answer(i))
                         Button("Supprimer la réponse", systemImage: "minus.circle") { question.removeAnswer(at: i) }
                             .labelStyle(.iconOnly).buttonStyle(.borderless).disabled(question.answers.count <= 2)
                     }
@@ -401,8 +444,11 @@ struct QuestionEditor: View {
         }
         if question.kind == .cloze {
             Section("Texte à compléter") {
-                TextField("Texte", text: string("clozeText"), prompt: Text("Texte avec [trous]"), axis: .vertical)
-                    .lineLimit(5...14).labelsHidden()
+                HStack(alignment: .firstTextBaseline) {
+                    TextField("Texte", text: string("clozeText"), prompt: Text("Texte avec [trous]"), axis: .vertical)
+                        .lineLimit(5...14).labelsHidden()
+                    aiButton(.clozeText)
+                }
                 Text("Un trou : [réponse]. Un choix : {{réponse, autre choix}}.").font(.caption).foregroundStyle(.secondary)
             }
         }
@@ -480,6 +526,7 @@ struct QuestionEditor: View {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
                             TextField("Étiquette \(i + 1)", text: labelText(i), prompt: Text("Étiquette \(i + 1)")).labelsHidden()
+                            aiButton(.label(i))
                             Button("Retirer", systemImage: "minus.circle") {
                                 var labels = question["legendLabels"].array
                                 if labels.indices.contains(i) { labels.remove(at: i) }
@@ -511,6 +558,9 @@ struct QuestionEditor: View {
             Toggle("Montrer les résultats aux participants", isOn: bool("participantResponsesVisible", fallback: true))
         }
         #endif
+    }
+    private func aiButton(_ field: QuestionAIField) -> some View {
+        QuestionAIButton(field: field, number: number, question: $question, title: title, others: otherStatements)
     }
     private var timeLimitPicker: some View {
         let limit = question.fields["timeLimitSec"]?.int ?? 30

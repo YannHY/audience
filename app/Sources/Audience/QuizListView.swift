@@ -8,6 +8,7 @@ struct QuizListView: View {
     @Bindable var store: LibraryStore
     @Binding var sort: QuizSort
     var present: (Quiz) -> Void
+    var newTag: (Set<String>) -> Void
     @ScaledMetric(relativeTo: .body) private var columnWidth = IPadColumn.width
     @State private var purgeCodes: Set<String> = []
     @FocusState private var searchFocused: Bool
@@ -29,7 +30,7 @@ struct QuizListView: View {
             }
         }
         .contextMenu(forSelectionType: String.self) { codes in
-            QuizActions(store: store, codes: codes, purge: { purgeCodes = $0 }, present: present)
+            QuizActions(store: store, codes: codes, purge: { purgeCodes = $0 }, present: present, newTag: newTag)
         } primaryAction: { codes in
             if codes.count == 1, let quiz = codes.first.flatMap({ store.archive.quizzes[$0] }), !quiz.isDeleted { present(quiz) }
         }
@@ -270,14 +271,38 @@ private extension Quiz {
     var layoutKey: String { [code, title, folderID ?? "", tags.joined(separator: "\u{1F}")].joined(separator: "\u{1E}") }
 }
 
+/// Asks a questionnaire's title: after Renommer…, and when a blank questionnaire is created.
+struct QuizRenameAlert: ViewModifier {
+    @Bindable var store: LibraryStore
+    @State private var name = ""
+    @State private var isNew = false
+
+    func body(content: Content) -> some View {
+        content
+            .alert(isNew ? "Titre du questionnaire" : "Renommer le questionnaire", isPresented: Binding(
+                get: { store.renamingQuiz != nil }, set: { if !$0 { store.renamingQuiz = nil } })) {
+                TextField("Titre", text: $name, prompt: Text("Titre du questionnaire"))
+                Button("OK") { if let code = store.renamingQuiz { store.rename(code, to: name) }; store.renamingQuiz = nil }
+                Button(isNew ? "Plus tard" : "Annuler", role: .cancel) { store.renamingQuiz = nil }
+            } message: {
+                if isNew { Text("Vous pourrez le changer dans les réglages du questionnaire.") }
+            }
+            .onChange(of: store.renamingQuiz, initial: true) {
+                guard let code = store.renamingQuiz, let quiz = store.archive.quizzes[code] else { return }
+                // A blank questionnaire is named "Nouveau questionnaire": the field starts empty.
+                isNew = quiz.title == Quiz(code: code).title && quiz.questions.isEmpty
+                name = isNew ? "" : quiz.title
+            }
+    }
+}
+
 /// Actions shared by the list's context menu, the toolbar and the menu bar.
 struct QuizActions: View {
     let store: LibraryStore
     let codes: Set<String>
     var purge: (Set<String>) -> Void
     var present: (Quiz) -> Void
-    /// Asks for a new tag's name. Given on iPad, where the long-press menu is the way to tag;
-    /// the Mac tags from its inspector, so its menus stay as they were.
+    /// Asks for a new tag's name; without it, the menu has no Étiquettes submenu.
     var newTag: ((Set<String>) -> Void)? = nil
     /// Off where a Présenter button already sits next to the menu.
     var showsPresent = true
@@ -294,6 +319,10 @@ struct QuizActions: View {
             if showsPresent, quizzes.count == 1, let quiz = quizzes.first {
                 Button("Présenter", systemImage: "play.rectangle") { present(quiz) }
                 Divider()
+            }
+            if quizzes.count == 1, let quiz = quizzes.first {
+                Button("Renommer…", systemImage: "pencil") { store.renamingQuiz = quiz.code }
+                    .disabled(store.readOnly || store.liveCode == quiz.code)
             }
             let allFavorite = quizzes.allSatisfy(\.isFavorite)
             Button(allFavorite ? "Retirer des favoris" : "Ajouter aux favoris", systemImage: allFavorite ? "star.slash" : "star") {

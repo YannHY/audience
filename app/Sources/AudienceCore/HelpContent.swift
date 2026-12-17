@@ -57,7 +57,7 @@ public enum HelpContent {
             .bullets([
                 mac ? "**Créez** un questionnaire depuis l’accueil (**Créer avec une IA**, **Questionnaire vierge**, **Importer** ou **Bibliothèque**), avec **Nouveau questionnaire** (⌘N), **Créer avec une IA…** (⌥⌘N) ou **Importer…** (⇧⌘I)."
                     : "**Créez** un questionnaire depuis l’accueil : **Créer avec une IA**, **Questionnaire vierge**, **Importer** ou **Bibliothèque**.",
-                "**Présentez-le** avec le bouton **Présenter** : un QR code et un code s’affichent pour que le public rejoigne la session.",
+                "**Présentez-le** avec le bouton **Présenter** (le triangle de lecture, en haut à droite) : un QR code et un code s’affichent pour que le public rejoigne la session.",
                 "**Consultez** les réponses dans **Résultats** et **Statistiques**, ou exportez-les en CSV."
             ]),
             .note("La préparation et la présentation fonctionnent hors ligne. Une connexion au compte Audience n’est nécessaire que pour recueillir les réponses du public (**Lancer en direct**) et synchroniser vos questionnaires avec le site.")
@@ -66,12 +66,13 @@ public enum HelpContent {
 
     private static func create(_ mac: Bool) -> HelpTopic {
         let blocks: [HelpBlock] = [
-            .text(mac ? "**Questionnaire vierge** sur l’accueil (ou **Nouveau questionnaire**, ⌘N) ajoute un questionnaire vide à la bibliothèque. Donnez-lui un titre, puis ajoutez des questions avec **Ajouter une question**."
-                      : "**Questionnaire vierge** (ou le bouton **Nouveau questionnaire** de la bibliothèque) ajoute un questionnaire vide. Donnez-lui un titre, puis ajoutez des questions avec **Ajouter une question**."),
+            .text(mac ? "**Questionnaire vierge** sur l’accueil (ou **Nouveau questionnaire**, ⌘N) ajoute un questionnaire vide à la bibliothèque et demande son titre. Ajoutez ensuite des questions avec **Ajouter une question**. Pour changer le titre plus tard : **Renommer…** dans le menu contextuel ou le menu **Actions**, ou le champ **Titre** de l’inspecteur."
+                      : "**Questionnaire vierge** (ou le bouton **Nouveau questionnaire** de la bibliothèque) ajoute un questionnaire vide et demande son titre. Ajoutez ensuite des questions avec **Ajouter une question**. Pour changer le titre plus tard : **Renommer…** dans le menu contextuel ou le menu **Actions**, ou le champ **Titre** des **Réglages du questionnaire**."),
             .bullets([
                 "Pour chaque question, choisissez le **Format**, saisissez l’**énoncé** et réglez le **Temps de réponse**.",
                 mac ? "La liste des questions, à gauche de l’éditeur, permet de les réordonner par glisser-déposer. Dans une fenêtre étroite, un bandeau numéroté passe d’une question à l’autre et **Organiser les questions** ouvre la liste. Le menu contextuel propose **Dupliquer**, **Monter**, **Descendre** et **Supprimer…** ; la touche Suppr supprime la question sélectionnée."
-                    : "La liste des questions permet de les réordonner par glisser-déposer. Dans une fenêtre étroite, un bandeau numéroté passe d’une question à l’autre et **Organiser les questions** ouvre la liste. Le menu contextuel d’une question (appui long) propose **Dupliquer**, **Monter**, **Descendre** et **Supprimer…**.",
+                    : "La liste des questions permet de les réordonner par glisser-déposer. Dans une fenêtre étroite, un bandeau numéroté passe d’une question à l’autre et **Organiser les questions** ouvre la liste. Le menu contextuel d’une question (appui long) propose **Dupliquer**, **Monter**, **Descendre** et **Supprimer…**. Pour **supprimer une question**, touchez **Supprimer la question** en bas de la question ouverte, balayez-la vers la gauche dans la liste, ou utilisez **Modifier** dans **Organiser les questions**. Une confirmation est toujours demandée.",
+                "**Aide IA** (en haut de la question) et la baguette \(mac ? "à droite" : "à côté") d’un champ font écrire ou améliorer la question ou ce champ par l’assistant connecté : voir **Créer avec une IA**.",
                 "Une icône d’avertissement signale une question incomplète. Tant qu’une question est incomplète, le questionnaire ne peut pas être présenté et reste sur cet appareil, sans être synchronisé.",
                 "Les modifications sont enregistrées automatiquement."
             ]),
@@ -162,16 +163,18 @@ public enum HelpContent {
             .bullets([
                 mac ? "**Dossiers** : **Nouveau dossier** (⇧⌘N) crée un dossier, avec la sélection si elle existe. Glissez un questionnaire sur un dossier pour le ranger ; le menu contextuel d’un dossier permet de le renommer, de lui donner une couleur ou de le supprimer (ses questionnaires sont conservés)."
                     : "**Dossiers** : un appui long sur **Dossiers**, dans la barre latérale, propose **Nouveau dossier**. Glissez un questionnaire dessus pour le ranger ; le menu contextuel d’un dossier permet de le renommer, de lui donner une couleur ou de le supprimer (ses questionnaires sont conservés).",
-                "**Étiquettes** : ajoutez-en jusqu’à 12 à un questionnaire, dans l’inspecteur. Chaque étiquette devient une entrée de la barre latérale.",
+                mac ? "**Étiquettes** : ajoutez-en jusqu’à 12 à un questionnaire, dans l’inspecteur ou avec le sous-menu **Étiquettes** du menu contextuel (aussi sur plusieurs questionnaires à la fois) et du bouton **⋯** de la barre d’outils. Chaque étiquette devient une entrée de la barre latérale."
+                    : "**Étiquettes** : ajoutez-en jusqu’à 12 à un questionnaire, dans les réglages du questionnaire ou avec le sous-menu **Étiquettes** du menu contextuel. Chaque étiquette devient une entrée de la barre latérale.",
                 "**Favoris**, **couleur** du questionnaire (Automatique reprend celle du dossier) et **tri** de la liste.",
                 "**Recherche** par titre, code ou étiquette.",
                 mac ? "**Sélection multiple** : déplacez, mettez en favori, exportez ou placez dans la corbeille plusieurs questionnaires à la fois. **Dupliquer** : ⌘D."
-                    : "Le menu contextuel d’un questionnaire (appui long) propose **Dupliquer**, **Déplacer vers**, **Couleur** et **Placer dans la corbeille**.",
+                    : "Le menu contextuel d’un questionnaire (appui long) propose **Dupliquer**, **Déplacer vers**, **Étiquettes**, **Couleur** et **Placer dans la corbeille**.",
                 "**Corbeille** : **Remettre en place** annule la suppression. **Supprimer définitivement** et **Vider la corbeille** sont irréversibles : les réponses recueillies sont supprimées aussi, sur cet appareil et sur le compte synchronisé."
             ]),
             .text(mac ? "**L’inspecteur** (bouton à droite de la barre d’outils, ⌥⌘I) regroupe les réglages du questionnaire sélectionné."
                       : "**Réglages du questionnaire** (menu **Actions** de l’éditeur) regroupe les réglages du questionnaire ouvert."),
             .rows([
+                HelpRow("Titre", "Le titre du questionnaire, que voient aussi les participants."),
                 HelpRow("Rangement", "Dossier, favori, étiquettes."),
                 HelpRow("Demander le nom des participants", "Les participants saisissent un nom ou un prénom avant la première question. Ce nom apparaît dans l’export CSV."),
                 HelpRow("Autoriser le rapport individuel", "À la fin du questionnaire, chaque participant peut consulter, puis télécharger en PDF, un récapitulatif de ses réponses : bonnes, fausses, non notées, et la réponse attendue quand une réponse corrigée automatiquement est fausse."),
@@ -215,8 +218,16 @@ public enum HelpContent {
                 HelpRow("2. Demande", "Décrivez le questionnaire voulu : sujet, public, types de questions. Une source est facultative : un document PDF, Word (`.docx`), TXT ou Markdown (12 Mo au maximum), des photos ou l’adresse d’une vidéo YouTube. Gemini regarde directement la vidéo ; les autres services demandent sa transcription."),
                 HelpRow("3. Questionnaire", "La liste des questions à relire, avec le Markdown modifiable. Une question à corriger est signalée avant l’ajout.")
             ]),
+            .text("Dans l’éditeur, l’assistant peut aussi écrire une seule question ou un seul champ. **Aide IA**, en haut d’une question, travaille sur la question entière : énoncé et réponses, texte à trous ou étiquettes. La baguette à côté de l’énoncé, d’une réponse, du texte à trous ou d’une étiquette ne travaille que sur ce champ ; celle du titre est dans \(mac ? "l’inspecteur" : "les **Réglages du questionnaire**")."),
+            .rows([
+                HelpRow("Générer", "Écrit le contenu d’après votre demande. Sans demande, l’assistant propose ce qui convient au questionnaire. Le format de la question ne change pas."),
+                HelpRow("Reformuler", "Réécrit le texte en gardant son sens et les bonnes réponses."),
+                HelpRow("Raccourcir", "Garde l’essentiel en moins de mots."),
+                HelpRow("Préciser", "Rend le texte plus clair, pour qu’une seule lecture soit possible.")
+            ]),
+            .text("La proposition s’affiche avant d’être utilisée. **Remplacer** (ou **Insérer** pour un champ vide) la place dans la question ; vous pouvez ensuite la modifier dans l’éditeur. Si le champ a changé entre-temps, il faut générer une nouvelle proposition."),
             .bullets([
-                "Rien n’est envoyé avant **Générer le questionnaire**.",
+                "Rien n’est envoyé avant **Générer le questionnaire**, ou avant un bouton de l’**Aide IA**. L’Aide IA envoie le titre du questionnaire, les énoncés des questions et le texte de la question en cours, jamais les images, les vidéos ni les réponses des participants.",
                 "Les **instructions personnalisées** (\(mac ? "**Audience → Réglages → Assistants IA**" : "**Réglages**")) disent une fois pour toutes qui vous êtes, à quel public vous vous adressez et vos habitudes ; elles accompagnent chaque demande et chaque synthèse des résultats.",
                 "La clé API est vérifiée, puis conservée dans le Trousseau \(device). **Retirer la clé** l’efface. Elle n’est envoyée qu’au service concerné.",
                 "La facturation d’une clé API dépend de l’offre API du service, pas de l’abonnement grand public."

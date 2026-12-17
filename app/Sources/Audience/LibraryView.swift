@@ -21,6 +21,8 @@ struct LibraryView: View {
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
     @State private var mode: DetailMode = .editor
     @State private var confirmPurge = false
+    @State private var tagCodes: Set<String> = []
+    @State private var tagName = ""
 
     var body: some View {
         Group {
@@ -68,6 +70,12 @@ struct LibraryView: View {
             }
         }
         .animation(.smooth, value: store.notice)
+        .modifier(QuizRenameAlert(store: store))
+        .alert("Nouvelle étiquette", isPresented: Binding(get: { !tagCodes.isEmpty }, set: { if !$0 { tagCodes = [] } })) {
+            TextField("Nom", text: $tagName)
+            Button("Ajouter") { store.addTag(tagName, to: tagCodes); tagCodes = [] }
+            Button("Annuler", role: .cancel) { tagCodes = [] }
+        } message: { Text("12 étiquettes au maximum par questionnaire.") }
         .sheet(isPresented: $store.showingAssistant) {
             QuizCreationView(store: store) { store.showingAssistant = false; openEditor() }
         }
@@ -88,7 +96,7 @@ struct LibraryView: View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
             SidebarView(store: store)
         } content: {
-            QuizListView(store: store, sort: $sort, present: present)
+            QuizListView(store: store, sort: $sort, present: present, newTag: askTag)
         } detail: {
             detail
                 .inspector(isPresented: $inspectorVisible) {
@@ -105,6 +113,9 @@ struct LibraryView: View {
         }
         .onChange(of: store.selection) { foldColumns() }
     }
+
+    /// Asked from the Étiquettes submenu of the context and Actions menus.
+    private func askTag(_ codes: Set<String>) { tagName = ""; tagCodes = codes }
 
     private func openEditor() {
         mode = .editor
@@ -206,10 +217,11 @@ struct LibraryView: View {
         }
         ToolbarItemGroup(placement: .primaryAction) {
             Button("Présenter", systemImage: "play.fill") { present(quiz) }
+                .labelStyle(.iconOnly)
                 .buttonStyle(.glassProminent)
                 .help("Présenter le questionnaire (⌥⌘P)")
             Menu {
-                QuizActions(store: store, codes: [quiz.code], purge: { _ in }, present: present)
+                QuizActions(store: store, codes: [quiz.code], purge: { _ in }, present: present, newTag: askTag)
             } label: { Label("Actions", systemImage: "ellipsis") }
             .menuIndicator(.hidden)
             .help("Autres actions")

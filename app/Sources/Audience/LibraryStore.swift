@@ -124,6 +124,8 @@ final class ArchiveWriter: @unchecked Sendable {
     var syncDrafts = 0
     /// Folder whose name is being edited in the sidebar.
     var renamingFolder: String?
+    /// Questionnaire whose title is asked: after Renommer…, and as soon as a blank one is created.
+    var renamingQuiz: String?
     private(set) var readOnly = false
 
     /// An expired website session is renewed with the keychain password, without bothering the user.
@@ -371,7 +373,13 @@ final class ArchiveWriter: @unchecked Sendable {
         if commit({ archive in
             archive.quizzes[quiz.code] = quiz
             archive.synchronization.owners[quiz.code] = archive.synchronization.activeAccount
-        }) { search = ""; selection = [quiz.code]; showingHome = false; localChange() }
+        }) { search = ""; selection = [quiz.code]; showingHome = false; localChange(); renamingQuiz = quiz.code }
+    }
+    /// An empty title keeps the current one.
+    func rename(_ code: String, to title: String) {
+        let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !title.isEmpty, archive.quizzes[code]?.title != title else { return }
+        update(code) { $0.title = title }
     }
     func duplicate(_ codes: Set<String>) {
         var copies: Set<String> = []
